@@ -1,0 +1,29 @@
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.iml
+
+# Secrets and local environment
+.env
+.env.local
+.env.*.local
+backend/application-local.yml
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/*.tsbuildinfo
+
+# Backend
+backend/target/
+backend/var/
+var/
+
+# Logs
+*.log
+logs/

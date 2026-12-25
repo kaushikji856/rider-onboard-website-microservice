@@ -1,0 +1,14 @@
+# Copy this file to application-local.yml for machine-specific overrides.
+# Start the API with: .\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=local
+# Do not put passwords, tokens, or other secrets in this repository.
+# Database password must come from the RIDER_DB_PASSWORD environment variable.
+
+server:
+  port: 8080
+
+app:
+  cors:
+    allowed-origins:
+      - http://localhost:5173
+  storage:
+    local-directory: ./var/documents

@@ -1,0 +1,601 @@
+{
+  "meta": {
+    "title": "Rider Recruitment Portal",
+    "description": "Apply to become a delivery rider. Flexible shifts, weekly pay, and a simple recruitment process."
+  },
+  "brand": {
+    "name": "Rider Recruitment",
+    "mark": "RR"
+  },
+  "language": {
+    "selector": "Language",
+    "english": "EN",
+    "arabic": "العربية"
+  },
+  "nav": {
+    "primary": "Primary",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "skipToContent": "Skip to content",
+    "benefits": "Benefits",
+    "whyRide": "Why ride",
+    "requirements": "Requirements",
+    "process": "Process",
+    "faq": "FAQ",
+    "contact": "Contact",
+    "application": "Application",
+    "applyNow": "Apply Now"
+  },
+  "hero": {
+    "eyebrow": "Delivery rider recruitment",
+    "title": "Earn on your schedule. Ride with a team that has your back.",
+    "lead": "Join a professional delivery network with flexible shifts, weekly pay, and a simple three-step application. Bring your bicycle, scooter, or motorcycle and start building reliable income in your city.",
+    "seeHow": "See how it works",
+    "points": {
+      "shifts": "Part-time and full-time shifts",
+      "noFee": "No joining fee",
+      "onboarding": "Onboarding support"
+    },
+    "imageAlt": "Delivery rider standing beside a scooter, wearing a navy jacket and carrying an orange delivery bag"
+  },
+  "benefits": {
+    "eyebrow": "Recruitment benefits",
+    "title": "What you get when you ride with us",
+    "text": "The offer is built for people who want dependable delivery work without giving up control of their week.",
+    "items": [
+      {
+        "title": "Flexible shifts",
+        "text": "Choose morning, evening, or weekend blocks that fit around study, family, or a second job."
+      },
+      {
+        "title": "Weekly pay",
+        "text": "Completed deliveries are paid every week, with a clear statement of hours, trips, and incentives."
+      },
+      {
+        "title": "Fuel and kit support",
+        "text": "Eligible riders receive a branded delivery bag and a monthly contribution toward fuel or charging."
+      },
+      {
+        "title": "Safety first",
+        "text": "Onboarding covers road safety, customer handover, and what to do if a route or vehicle issue comes up."
+      }
+    ]
+  },
+  "whyRide": {
+    "eyebrow": "Why become a delivery rider",
+    "title": "A practical way to earn, without a fixed office day",
+    "text": "Delivery work suits people who want movement, local routes, and income that follows the shifts they choose.",
+    "imageAlt": "Delivery rider cycling through a city street with an orange delivery backpack",
+    "items": [
+      {
+        "title": "Work on your own schedule",
+        "text": "Pick the zones and hours you want. Many riders start part-time and add shifts when they are ready."
+      },
+      {
+        "title": "Stay active in the city",
+        "text": "Routes are planned around neighbourhood demand, so you spend the shift moving rather than waiting."
+      },
+      {
+        "title": "A clear path to grow",
+        "text": "Reliable riders can move into lead rider and trainer roles as new recruitment waves open."
+      }
+    ]
+  },
+  "requirements": {
+    "eyebrow": "Eligibility and requirements",
+    "title": "Check that you are ready to apply",
+    "text": "These are the baseline requirements for a delivery rider application. The recruitment team confirms each item during review.",
+    "items": [
+      "You are 18 or older and legally allowed to work.",
+      "You hold a valid driving licence for the vehicle you will use, or you ride a bicycle where a licence is not required.",
+      "You have a smartphone that can run the rider app and receive delivery updates.",
+      "You can provide proof of identity, address, and the right to work.",
+      "You are comfortable working outdoors and following food-safety and handover rules."
+    ]
+  },
+  "process": {
+    "eyebrow": "Recruitment process",
+    "title": "Three steps from application to first shift",
+    "text": "The process stays short on purpose. You apply, share documents, and complete onboarding before your first delivery.",
+    "items": [
+      {
+        "step": "01",
+        "title": "Apply online",
+        "text": "Tell us where you want to ride, which vehicle you use, and when you are available."
+      },
+      {
+        "step": "02",
+        "title": "Share your documents",
+        "text": "Upload identity, licence, and right-to-work documents so the recruitment team can review them."
+      },
+      {
+        "step": "03",
+        "title": "Start riding",
+        "text": "Complete a short onboarding session, collect your kit, and take your first assigned shifts."
+      }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "title": "Answers before you apply",
+    "text": "If your question is not listed, contact the recruitment desk and we will reply during office hours.",
+    "items": [
+      {
+        "question": "Do I need my own vehicle?",
+        "answer": "Yes. Riders use their own bicycle, scooter, or motorcycle. The vehicle must be roadworthy and suitable for delivery work in your city."
+      },
+      {
+        "question": "How soon can I start?",
+        "answer": "Most complete applications are reviewed within five working days. Start dates depend on document checks and the next onboarding session."
+      },
+      {
+        "question": "Can I ride part-time?",
+        "answer": "Yes. You can apply for part-time or full-time availability. Shift offers follow the hours you select."
+      },
+      {
+        "question": "What does the recruitment team check?",
+        "answer": "We confirm identity, right to work, licence details where required, and that you understand the safety rules for deliveries."
+      },
+      {
+        "question": "Is there a joining fee?",
+        "answer": "No. Applying and onboarding are free. You should not be asked to pay to receive shifts."
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Contact",
+    "title": "Talk to the recruitment desk",
+    "text": "Ask about shifts, documents, or onboarding. When you are ready, start your application online.",
+    "email": "Email",
+    "phone": "Phone",
+    "hours": "Hours",
+    "office": "Office",
+    "hoursValue": "Monday to Friday, 9:00 to 18:00",
+    "officeValue": "Recruitment desk, 120 Harbour Street"
+  },
+  "footer": {
+    "summary": "A recruitment portal for delivery riders who want flexible work, clear pay, and a straightforward way to join.",
+    "explore": "Explore",
+    "desk": "Recruitment desk",
+    "staffLogin": "Staff login",
+    "rights": "© {{year}} {{brand}}. All rights reserved."
+  },
+  "apply": {
+    "eyebrow": "Application",
+    "title": "Rider application",
+    "intro": "Complete each step, review your details, and submit the application. A reference number is shown after the recruitment system saves it.",
+    "progress": "Application progress",
+    "requiredHint": "Required fields are marked with an asterisk. Your answers stay on this page until the application is saved.",
+    "checkFields": "Check the highlighted fields before continuing.",
+    "back": "Back",
+    "continue": "Continue",
+    "submit": "Submit application",
+    "submitting": "Submitting application…",
+    "steps": {
+      "personal": "Personal",
+      "address": "Address",
+      "professional": "Professional",
+      "documents": "Documents",
+      "review": "Review"
+    },
+    "titles": {
+      "personal": "Personal information",
+      "address": "Address information",
+      "professional": "Professional information",
+      "documents": "Documents and consent",
+      "review": "Review your application"
+    }
+  },
+  "form": {
+    "fullLegalName": "Full legal name",
+    "dateOfBirth": "Date of birth",
+    "nationality": "Nationality",
+    "selectNationality": "Select nationality",
+    "countryCode": "Country code",
+    "mobileNumber": "Mobile number",
+    "email": "Email address",
+    "country": "Country",
+    "selectCountry": "Select country",
+    "city": "City",
+    "residentialAddress": "Current residential address",
+    "previousDeliveryExperience": "Previous delivery experience",
+    "yearsOfExperience": "Years of experience",
+    "preferredWorkArrangement": "Preferred work arrangement",
+    "selectArrangement": "Select arrangement",
+    "vehicleType": "Vehicle type",
+    "selectVehicle": "Select vehicle",
+    "drivingLicenceAvailability": "Valid driving licence availability",
+    "licenceHint": "Choose Not applicable only if you will ride a bicycle.",
+    "selectOption": "Select an option",
+    "resume": "Resume or CV",
+    "resumeHint": "PDF or Excel only, maximum 5MB.",
+    "profilePhoto": "Profile photograph",
+    "photoHint": "Optional. JPG or PNG only, maximum 5MB.",
+    "drivingLicenceDocument": "Driving licence document",
+    "licenceDocumentHint": "Optional for now. PDF or Excel only, maximum 5MB.",
+    "consent": "I consent to the processing of my personal data for this rider application.",
+    "selectedFileLabel": "Selected file:",
+    "removeFile": "Remove file",
+    "notProvided": "Not provided",
+    "notUploaded": "Not uploaded",
+    "notApplicable": "Not applicable",
+    "consentGiven": "Given",
+    "consentNotGiven": "Not given",
+    "personalDataConsent": "Personal data consent",
+    "drivingLicence": "Driving licence"
+  },
+  "options": {
+    "yes": "Yes",
+    "no": "No",
+    "notApplicable": "Not applicable",
+    "fullTime": "Full-time",
+    "partTime": "Part-time",
+    "bicycle": "Bicycle",
+    "scooter": "Scooter",
+    "motorcycle": "Motorcycle",
+    "nationalities": {
+      "Emirati": "Emirati",
+      "British": "British",
+      "American": "American",
+      "Indian": "Indian",
+      "Canadian": "Canadian",
+      "Australian": "Australian",
+      "German": "German",
+      "French": "French",
+      "South African": "South African",
+      "Other": "Other"
+    },
+    "countries": {
+      "United Arab Emirates": "United Arab Emirates",
+      "United Kingdom": "United Kingdom",
+      "United States": "United States",
+      "India": "India",
+      "Canada": "Canada",
+      "Australia": "Australia",
+      "Germany": "Germany",
+      "France": "France",
+      "South Africa": "South Africa",
+      "Other": "Other"
+    }
+  },
+  "validation": {
+    "fullLegalNameRequired": "Enter your full legal name.",
+    "fullLegalNameLength": "Full legal name must be 200 characters or fewer.",
+    "dateOfBirthRequired": "Enter your date of birth.",
+    "dateOfBirthInvalid": "Enter a valid date of birth.",
+    "dateOfBirthAge": "You must be 18 or older to apply.",
+    "nationalityRequired": "Select your nationality.",
+    "nationalityUnsupported": "Select a supported nationality.",
+    "countryCodeUnsupported": "Select a supported country code.",
+    "mobileRequired": "Enter your mobile number.",
+    "mobileInvalid": "Enter a mobile number with 6 to 14 digits.",
+    "emailRequired": "Enter your email address.",
+    "emailInvalid": "Enter a valid email address.",
+    "emailLength": "Email address must be 320 characters or fewer.",
+    "countryRequired": "Select your country.",
+    "countryUnsupported": "Select a supported country.",
+    "cityRequired": "Enter your city.",
+    "cityLength": "City must be 120 characters or fewer.",
+    "addressRequired": "Enter your current residential address.",
+    "addressLength": "Residential address must be 500 characters or fewer.",
+    "experienceRequired": "Select whether you have delivery experience.",
+    "yearsRequired": "Enter your years of delivery experience.",
+    "yearsInvalid": "Enter years of experience as a number.",
+    "yearsRange": "Enter years of experience between 0.5 and 50.",
+    "arrangementRequired": "Select a preferred work arrangement.",
+    "vehicleRequired": "Select the vehicle you will use.",
+    "licenceRequired": "Select your driving licence availability.",
+    "licenceNotApplicable": "Not applicable is only available when the vehicle type is bicycle.",
+    "licenceRequiredForMotor": "A valid driving licence is required for scooter and motorcycle applications.",
+    "consentRequired": "Confirm that you consent to personal data processing.",
+    "resumeRequired": "Upload your resume or CV as a PDF or Excel file.",
+    "resumeType": "Resume or CV must be a PDF or Excel file.",
+    "resumeSize": "Resume or CV must be 5MB or smaller.",
+    "resumeInvalid": "Resume or CV is not a valid PDF or Excel file.",
+    "resumeMalformed": "Resume or CV is malformed or is not a readable PDF or Excel file.",
+    "photoType": "Profile photograph must be a JPG or PNG file.",
+    "photoSize": "Profile photograph must be 5MB or smaller.",
+    "photoInvalid": "Profile photograph is not a valid JPG or PNG file.",
+    "photoMalformed": "Profile photograph is malformed or is not a readable JPG or PNG file.",
+    "licenceDocumentType": "Driving licence document must be a PDF or Excel file.",
+    "licenceDocumentSize": "Driving licence document must be 5MB or smaller.",
+    "licenceDocumentInvalid": "Driving licence document is not a valid PDF or Excel file.",
+    "licenceDocumentMalformed": "Driving licence document is malformed or is not a readable PDF or Excel file.",
+    "fileTooLarge": "Each document must be 5MB or smaller.",
+    "documentRequired": "This document is required.",
+    "unreadableUpload": "The uploaded documents could not be processed.",
+    "invalidFields": "The application could not be submitted because some fields are invalid."
+  },
+  "submission": {
+    "unconfirmed": "The application was not confirmed. Your details are still on this page.",
+    "unreachable": "The recruitment service could not be reached. Your details are still on this page.",
+    "failed": "The application could not be submitted. Your details are still on this page.",
+    "failedGeneric": "The application could not be submitted.",
+    "successEyebrow": "Application submitted",
+    "successTitle": "Your rider application has been received",
+    "successText": "The recruitment system saved this application. Keep the reference below. It is the number returned for this submission.",
+    "reference": "Application reference",
+    "returnHome": "Return to homepage"
+  },
+  "status": {
+    "SUBMITTED": "Submitted",
+    "UNDER_REVIEW": "Under review",
+    "SHORTLISTED": "Shortlisted",
+    "APPROVED": "Approved",
+    "REJECTED": "Rejected"
+  },
+  "admin": {
+    "eyebrow": "Staff",
+    "title": "Admin login",
+    "intro": "Sign in with your staff account to open the admin dashboard.",
+    "email": "Work email",
+    "password": "Password",
+    "emailPlaceholder": "name@company.com",
+    "passwordPlaceholder": "Enter your password",
+    "emailRequired": "Enter your work email.",
+    "emailInvalid": "Enter a valid work email.",
+    "passwordRequired": "Enter your password.",
+    "signIn": "Sign in",
+    "signingIn": "Signing in…",
+    "invalidCredentials": "Invalid email or password.",
+    "locked": "Too many sign-in attempts. Try again later.",
+    "signedIn": "Signed in as {{name}}. The admin dashboard is not available yet.",
+    "unavailable": "Staff sign-in is not available yet. This page is a visual placeholder.",
+    "returnToSite": "Return to the public site",
+    "dashboardTitle": "Admin dashboard",
+    "restoring": "Restoring your session…",
+    "logout": "Sign out",
+    "loggingOut": "Signing out…",
+    "loggedOut": "You have been signed out.",
+    "sessionExpired": "Your session expired. Sign in again.",
+    "landingTitle": "Staff area",
+    "landingIntro": "You are signed in. The admin dashboard is not available yet.",
+    "profileName": "Name",
+    "profileRole": "Role"
+  },
+  "dashboard": {
+    "portal": "Recruitment administration",
+    "eyebrow": "Administration",
+    "title": "Admin dashboard",
+    "intro": "Review live recruitment activity from submitted rider applications.",
+    "navLabel": "Admin navigation",
+    "openMenu": "Open admin menu",
+    "closeMenu": "Close admin menu",
+    "loading": "Loading dashboard data…",
+    "loadError": "The dashboard data could not be loaded.",
+    "detailsError": "The application details could not be loaded.",
+    "applicationsTitle": "Applications",
+    "applicationsIntro": "Search, filter and review rider applications.",
+    "detailsTitle": "Application details",
+    "settingsTitle": "Settings",
+    "settingsIntro": "Account details for the signed-in administrator.",
+    "search": "Search",
+    "searchPlaceholder": "Reference, name, mobile, city or nationality",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "from": "From",
+    "to": "To",
+    "sort": "Sort",
+    "sortNewest": "Newest first",
+    "sortOldest": "Oldest first",
+    "sortName": "Applicant name",
+    "sortReference": "Application reference",
+    "applyFilters": "Apply filters",
+    "empty": "No applications match the current filters.",
+    "viewDetails": "View details",
+    "previous": "Previous",
+    "next": "Next",
+    "pageStatus": "Page {{page}} of {{pages}} · {{total}} applications",
+    "backToList": "Back to applications",
+    "applicationSection": "Application",
+    "applicantSection": "Applicant",
+    "documentsSection": "Documents",
+    "profileSection": "Administrator profile",
+    "email": "Email",
+    "address": "Residential address",
+    "vehicle": "Vehicle",
+    "arrangement": "Work arrangement",
+    "licence": "Driving licence",
+    "noDocuments": "No documents are attached to this application.",
+    "documentsPrivate": "Document files stay private. Only signed-in administrators can download them.",
+    "nav": {
+      "dashboard": "Dashboard",
+      "applications": "Applications",
+      "newApplications": "New Applications",
+      "underReview": "Under Review",
+      "shortlisted": "Shortlisted",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "notifications": "Notifications",
+      "analytics": "Reports & Analytics",
+      "settings": "Settings"
+    },
+    "kpi": {
+      "total": "Total Applications",
+      "new": "New Applications",
+      "underReview": "Under Review",
+      "shortlisted": "Shortlisted",
+      "approved": "Approved",
+      "rejected": "Rejected"
+    },
+    "columns": {
+      "reference": "Application reference",
+      "name": "Applicant name",
+      "mobile": "Mobile number",
+      "nationality": "Nationality",
+      "city": "City",
+      "date": "Application date",
+      "status": "Application status",
+      "action": "Action"
+    },
+    "vehicleType": {
+      "BICYCLE": "Bicycle",
+      "SCOOTER": "Scooter",
+      "MOTORCYCLE": "Motorcycle"
+    },
+    "workArrangement": {
+      "FULL_TIME": "Full time",
+      "PART_TIME": "Part time"
+    },
+    "licenceStatus": {
+      "YES": "Yes",
+      "NO": "No",
+      "NOT_APPLICABLE": "Not applicable"
+    }
+  },
+  "review": {
+    "updatedAt": "Last updated",
+    "statusSection": "Review status",
+    "currentStatus": "Current status",
+    "changeTo": "Move to {{status}}",
+    "terminalStatus": "This application is in a final status and cannot be changed.",
+    "confirmTitle": "Confirm status change",
+    "confirmMessage": "Change {{reference}} from {{from}} to {{to}}?",
+    "confirmAction": "Confirm change",
+    "cancel": "Cancel",
+    "statusUpdated": "Application status is now {{status}}.",
+    "statusError": "The status could not be updated.",
+    "conflict": "Another administrator updated this application. Reload the page and try again.",
+    "invalidTransition": "This status change is not allowed.",
+    "historySection": "Status history",
+    "historyEmpty": "No status history is available.",
+    "historyChange": "{{from}} to {{to}}",
+    "systemActor": "System",
+    "notesSection": "Internal notes",
+    "notesPrivate": "Notes are private to administrators and are never shown to applicants.",
+    "noteLabel": "Add an internal note",
+    "addNote": "Save note",
+    "editNote": "Edit",
+    "saveNote": "Update note",
+    "deleteNote": "Delete",
+    "notesEmpty": "No internal notes have been added.",
+    "noteRequired": "Enter a note before saving.",
+    "noteTooLong": "Notes must be 2000 characters or fewer.",
+    "noteError": "The note could not be saved.",
+    "noteForbidden": "You can only change notes that you created.",
+    "download": "Download",
+    "downloadError": "The document could not be downloaded."
+  },
+  "notifications": {
+    "title": "Notification delivery",
+    "intro": "Review email delivery status for recruitment notifications.",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "event": "Event",
+    "recipient": "Recipient",
+    "attempts": "Retry count",
+    "lastAttempt": "Last attempt",
+    "notAttempted": "Not attempted",
+    "empty": "No notifications match the current filters.",
+    "loadError": "Notification delivery status could not be loaded.",
+    "pageStatus": "Page {{page}} of {{pages}} · {{total}} notifications",
+    "statuses": {
+      "PENDING": "Pending",
+      "PROCESSING": "Processing",
+      "SENT": "Sent",
+      "FAILED": "Failed"
+    },
+    "events": {
+      "APPLICATION_RECEIVED_APPLICANT": "Applicant acknowledgement",
+      "APPLICATION_RECEIVED_ADMIN": "Admin notification",
+      "APPLICATION_STATUS_CHANGED": "Status change",
+      "APPLICATION_APPROVED": "Approval",
+      "APPLICATION_REJECTED": "Rejection"
+    }
+  },
+  "email": {
+    "applicationReceivedSubject": "Your rider application has been received",
+    "applicationReceivedBody": "Thank you for applying. Your application reference is {{reference}}."
+  },
+  "analytics": {
+    "title": "Reports & Analytics",
+    "intro": "Review live recruitment metrics, trends, funnel conversion and administrator activity.",
+    "from": "From",
+    "to": "To",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "administrator": "Administrator",
+    "allAdministrators": "All administrators",
+    "reference": "Application reference",
+    "referencePlaceholder": "Reference contains",
+    "granularity": "Trend grouping",
+    "applyFilters": "Apply filters",
+    "resetFilters": "Reset filters",
+    "exportExcel": "Export Excel",
+    "exportPdf": "Export PDF",
+    "exporting": "Preparing export…",
+    "loading": "Loading analytics…",
+    "loadError": "The analytics data could not be loaded.",
+    "exportError": "The report could not be exported.",
+    "invalidRange": "The start date must be on or before the end date.",
+    "empty": "No applications match the current analytics filters.",
+    "emptyChart": "No chart data is available for the selected filters.",
+    "emptyPerformance": "No administrator status changes were recorded for this period.",
+    "periodLabel": "Current period {{from}} to {{to}}. Previous period {{previousFrom}} to {{previousTo}}.",
+    "comparison": "Change {{absolute}} ({{percent}}) versus the previous period",
+    "conversionHint": "Conversion {{conversion}}% · Drop-off {{dropOff}}%",
+    "rejectionHint": "Rejection rate {{rate}}%",
+    "historicalTitle": "Historical status transitions",
+    "historicalIntro": "These counts come from status-history records in the selected period. They are not reconstructed from the current status.",
+    "detailsTitle": "Filtered application report",
+    "notAvailable": "Not available",
+    "hoursValue": "{{value}} hours",
+    "pageStatus": "Page {{page}} of {{pages}} · {{total}} applications",
+    "kpi": {
+      "total": "Total applications",
+      "submittedInPeriod": "Submitted in period",
+      "submitted": "Submitted",
+      "underReview": "Under review",
+      "shortlisted": "Shortlisted",
+      "approved": "Approved",
+      "rejected": "Rejected",
+      "pending": "Pending"
+    },
+    "charts": {
+      "trends": "Application submission trends",
+      "funnel": "Recruitment funnel",
+      "status": "Current status distribution",
+      "processing": "Processing-time analysis",
+      "performance": "Administrator performance"
+    },
+    "processing": {
+      "review": "Submission to first review",
+      "shortlist": "Submission to shortlisting",
+      "decision": "Submission to final decision",
+      "summary": "Average {{average}} · Median {{median}} · {{samples}} applications"
+    },
+    "performance": {
+      "processed": "Applications processed",
+      "changes": "Status changes",
+      "reviewed": "Applications reviewed",
+      "averageDecision": "Average decision time"
+    },
+    "columns": {
+      "reference": "Application reference",
+      "submittedAt": "Submission date",
+      "status": "Current status",
+      "reviewedAt": "First reviewed",
+      "decidedAt": "Decided at",
+      "hoursToDecision": "Hours to decision"
+    },
+    "statuses": {
+      "SUBMITTED": "Submitted",
+      "UNDER_REVIEW": "Under review",
+      "SHORTLISTED": "Shortlisted",
+      "APPROVED": "Approved",
+      "REJECTED": "Rejected"
+    },
+    "granularities": {
+      "DAY": "Daily",
+      "WEEK": "Weekly",
+      "MONTH": "Monthly",
+      "YEAR": "Yearly"
+    },
+    "rangeTooLarge": "The selected date range is too large.",
+    "invalidGranularity": "Select a supported trend grouping.",
+    "invalidAdministrator": "Select a valid administrator.",
+    "referenceTooLong": "Application reference must be 32 characters or fewer.",
+    "invalidLanguage": "Select a supported report language.",
+    "exportTooLarge": "The export exceeds the maximum of 5000 applications. Narrow the filters."
+  }
+}
