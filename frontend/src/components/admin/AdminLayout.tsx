@@ -40,9 +40,13 @@ export function AdminLayout() {
     <div className="admin-shell">
       <aside className={`admin-sidebar ${menuOpen ? 'is-open' : ''}`}>
         <div className="admin-sidebar-brand">
-          <span className="brand-mark" aria-hidden="true">
-            {t('brand.mark')}
-          </span>
+          <img
+            className="brand-logo"
+            src="/images/octafleets-logo-header.jpg"
+            alt=""
+            width="120"
+            height="40"
+          />
           <div>
             <strong>{t('brand.name')}</strong>
             <p>{t('dashboard.portal')}</p>

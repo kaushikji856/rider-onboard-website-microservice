@@ -4,8 +4,18 @@ import { ProtectedRoute } from './components/auth/ProtectedRoute.tsx'
 import { AdminLayout } from './components/admin/AdminLayout.tsx'
 import { AdminAuthProvider } from './features/admin/AdminAuthContext.tsx'
 import { AdminLoginPage } from './routes/AdminLoginPage.tsx'
+import { AboutPage } from './routes/AboutPage.tsx'
 import { ApplyPage } from './routes/ApplyPage.tsx'
+import { CareersPage } from './routes/CareersPage.tsx'
+import { ContactPage } from './routes/ContactPage.tsx'
+import { DeliveryJobsPage } from './routes/DeliveryJobsPage.tsx'
 import { HomePage } from './routes/HomePage.tsx'
+import { JobRequirementsPage } from './routes/JobRequirementsPage.tsx'
+import { PartnersPage } from './routes/PartnersPage.tsx'
+import { ServiceCategoryPage } from './routes/ServiceCategoryPage.tsx'
+import { ServicesPage } from './routes/ServicesPage.tsx'
+import { UploadCvPage } from './routes/UploadCvPage.tsx'
+import { VacanciesPage } from './routes/VacanciesPage.tsx'
 import { AdminApplicationDetailsPage } from './routes/admin/AdminApplicationDetailsPage.tsx'
 import { AdminApplicationsPage } from './routes/admin/AdminApplicationsPage.tsx'
 import { AdminDashboardPage } from './routes/admin/AdminDashboardPage.tsx'
@@ -28,6 +38,16 @@ export default function App() {
         <Routes>
           <Route element={<PublicLayout />}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/services" element={<ServicesPage />} />
+            <Route path="/services/:category" element={<ServiceCategoryPage />} />
+            <Route path="/careers" element={<CareersPage />} />
+            <Route path="/careers/vacancies" element={<VacanciesPage />} />
+            <Route path="/careers/delivery-driver-jobs" element={<DeliveryJobsPage />} />
+            <Route path="/careers/requirements" element={<JobRequirementsPage />} />
+            <Route path="/careers/upload-cv" element={<UploadCvPage />} />
+            <Route path="/partners" element={<PartnersPage />} />
+            <Route path="/contact" element={<ContactPage />} />
             <Route path="/apply" element={<ApplyPage />} />
             <Route path="/admin/login" element={<AdminLoginPage />} />
           </Route>

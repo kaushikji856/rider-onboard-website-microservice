@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Rider Recruitment Portal",
-    "description": "Apply to become a delivery rider. Flexible shifts, weekly pay, and a simple recruitment process."
+    "title": "OctaFleets Contracting",
+    "description": "OctaFleets Contracting provides delivery, environmental, and PRO services, and recruits delivery drivers."
   },
   "brand": {
-    "name": "Rider Recruitment",
-    "mark": "RR"
+    "name": "OctaFleets Contracting",
+    "mark": "OF"
   },
   "language": {
     "selector": "Language",
@@ -17,26 +17,34 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "skipToContent": "Skip to content",
-    "benefits": "Benefits",
-    "whyRide": "Why ride",
-    "requirements": "Requirements",
-    "process": "Process",
-    "faq": "FAQ",
-    "contact": "Contact",
-    "application": "Application",
+    "about": "About Us",
+    "services": "Services",
+    "careers": "Careers",
+    "partners": "Partners",
+    "contact": "Contact Us",
+    "deliveryServices": "Delivery Services",
+    "environmentalServices": "Environmental Services",
+    "proServices": "PRO Services",
+    "vacancies": "Current Vacancies",
+    "driverJobs": "Delivery Driver Jobs",
+    "jobRequirements": "Job Requirements",
+    "uploadCv": "Upload CV",
+    "applyOnline": "Apply Online",
+    "openSubmenu": "Open {{section}} menu",
     "applyNow": "Apply Now"
   },
   "hero": {
-    "eyebrow": "Delivery rider recruitment",
-    "title": "Earn on your schedule. Ride with a team that has your back.",
-    "lead": "Join a professional delivery network with flexible shifts, weekly pay, and a simple three-step application. Bring your bicycle, scooter, or motorcycle and start building reliable income in your city.",
-    "seeHow": "See how it works",
+    "eyebrow": "OctaFleets Contracting",
+    "title": "On time, every time.",
+    "lead": "OctaFleets Contracting supports businesses with delivery operations, environmental services, and PRO documentation, and offers a clear path for delivery drivers to join the team.",
+    "seeHow": "View services",
     "points": {
-      "shifts": "Part-time and full-time shifts",
-      "noFee": "No joining fee",
-      "onboarding": "Onboarding support"
+      "shifts": "Delivery and fleet support",
+      "noFee": "Environmental compliance",
+      "onboarding": "PRO and documentation"
     },
-    "imageAlt": "Delivery rider standing beside a scooter, wearing a navy jacket and carrying an orange delivery bag"
+    "imageAlt": "Delivery rider standing beside a scooter, wearing a navy jacket and carrying an orange delivery bag",
+    "videoAlt": "Demo video of a delivery rider standing beside a scooter on a city street"
   },
   "benefits": {
     "eyebrow": "Recruitment benefits",
@@ -144,25 +152,164 @@
   },
   "contact": {
     "eyebrow": "Contact",
-    "title": "Talk to the recruitment desk",
-    "text": "Ask about shifts, documents, or onboarding. When you are ready, start your application online.",
+    "title": "Talk to OctaFleets Contracting",
+    "text": "Ask about services, partnerships, or careers. When you are ready to drive with us, start your application online.",
+    "pageTitle": "Contact Us",
+    "pageIntro": "Reach the OctaFleets team for delivery services, environmental support, PRO documentation, partnerships, or careers.",
     "email": "Email",
     "phone": "Phone",
     "hours": "Hours",
     "office": "Office",
     "hoursValue": "Monday to Friday, 9:00 to 18:00",
-    "officeValue": "Recruitment desk, 120 Harbour Street"
+    "officeValue": "OctaFleets Contracting, 120 Harbour Street"
   },
   "footer": {
-    "summary": "A recruitment portal for delivery riders who want flexible work, clear pay, and a straightforward way to join.",
+    "summary": "Delivery services, environmental support, and PRO documentation, with a careers path for delivery drivers.",
     "explore": "Explore",
-    "desk": "Recruitment desk",
+    "desk": "Contact",
     "staffLogin": "Staff login",
     "rights": "© {{year}} {{brand}}. All rights reserved."
   },
+  "homeServices": {
+    "eyebrow": "Our services",
+    "title": "Support for fleets, compliance, and business operations",
+    "text": "Choose the service line that matches your operation, then speak with the team about the next step.",
+    "view": "View details"
+  },
+  "homeCareers": {
+    "eyebrow": "Careers",
+    "title": "Drive with OctaFleets",
+    "text": "Current hiring is open for delivery drivers. Review the role, check the requirements, upload your CV, and apply online.",
+    "view": "View careers"
+  },
+  "about": {
+    "eyebrow": "About Us",
+    "title": "OctaFleets Contracting",
+    "intro": "OctaFleets Contracting is built around reliable delivery, practical environmental support, and clear PRO documentation. The company tagline is On time, every time.",
+    "focusEyebrow": "What we do",
+    "focusTitle": "Three service lines, one operating standard",
+    "focusText": "Clients can work with us for fleet and last-mile delivery, environmental permits and compliance, or visa, QID, licence, and documentation support.",
+    "items": [
+      {
+        "title": "Delivery Services",
+        "text": "Fleet management, driver supply, last-mile delivery, and B2B supply for business operations."
+      },
+      {
+        "title": "Environmental Services",
+        "text": "Waste permits, environmental approvals, waste management, and compliance assistance."
+      },
+      {
+        "title": "PRO Services",
+        "text": "Visa, QID, CR renewal, labour approvals, trade licence, and documentation support."
+      }
+    ]
+  },
+  "services": {
+    "eyebrow": "Services",
+    "title": "Services for growing operations",
+    "intro": "OctaFleets Contracting provides delivery, environmental, and PRO services. Each line has a dedicated set of support options.",
+    "viewCategory": "Open this service",
+    "back": "Back to all services",
+    "delivery": {
+      "title": "Delivery Services",
+      "text": "Operational support for fleets, drivers, last-mile delivery, and business supply.",
+      "items": [
+        { "title": "Fleet Management", "text": "Coordinate vehicles, drivers, and daily delivery capacity." },
+        { "title": "Driver Supply", "text": "Provide delivery drivers for planned and ongoing operations." },
+        { "title": "Last Mile", "text": "Move orders from the hub to the customer with a clear handover." },
+        { "title": "B2B Supply", "text": "Support business-to-business delivery and supply movements." }
+      ]
+    },
+    "environmental": {
+      "title": "Environmental Services",
+      "text": "Help businesses handle permits, approvals, waste processes, and compliance follow-up.",
+      "items": [
+        { "title": "Waste Permits", "text": "Support applications and renewals for waste-related permits." },
+        { "title": "Environmental Approvals", "text": "Prepare and follow environmental approval requirements." },
+        { "title": "Waste Management", "text": "Coordinate practical waste handling and service arrangements." },
+        { "title": "Compliance Assistance", "text": "Help teams stay aligned with environmental compliance duties." }
+      ]
+    },
+    "pro": {
+      "title": "PRO Services",
+      "text": "Documentation support for visas, identity records, company renewals, labour approvals, and trade licences.",
+      "items": [
+        { "title": "Visa Services", "text": "Assist with visa applications and related follow-up." },
+        { "title": "QID Services", "text": "Support QID applications, renewals, and updates." },
+        { "title": "CR Renewal", "text": "Help renew commercial registration records on time." },
+        { "title": "Labour Approvals", "text": "Coordinate labour approval submissions and tracking." },
+        { "title": "Trade Licence", "text": "Support trade licence applications and renewals." },
+        { "title": "Documentation", "text": "Prepare and organise the documents each process requires." }
+      ]
+    }
+  },
+  "careers": {
+    "eyebrow": "Careers",
+    "title": "Build your next shift with OctaFleets",
+    "intro": "Careers currently focus on delivery driver recruitment. Review vacancies, job details, requirements, CV upload, and the online application.",
+    "open": "Open",
+    "vacancies": {
+      "title": "Current Vacancies",
+      "summary": "See the roles that are open now.",
+      "intro": "The current vacancy is for delivery drivers. Other service roles can be discussed with the team.",
+      "openRole": "Open now",
+      "roleText": "Delivery drivers support last-mile and fleet operations. Apply online with your CV and supporting documents.",
+      "viewRole": "View job details"
+    },
+    "driverJobs": {
+      "title": "Delivery Driver Jobs",
+      "summary": "Read what the delivery driver role involves.",
+      "intro": "Delivery drivers collect, carry, and hand over orders safely and on time. The role can be part-time or full-time, depending on availability.",
+      "points": [
+        "Work on planned delivery shifts.",
+        "Use a bicycle, scooter, or motorcycle suitable for the route.",
+        "Follow handover, safety, and customer service rules.",
+        "Submit documents through the online application."
+      ]
+    },
+    "requirements": {
+      "title": "Job Requirements",
+      "summary": "Check the baseline requirements before you apply.",
+      "intro": "These are the same requirements used by the online delivery driver application."
+    },
+    "uploadCv": {
+      "title": "Upload CV",
+      "summary": "Send your CV through the existing application form.",
+      "intro": "CV upload is part of the online application. The form accepts a PDF or Excel CV up to 5MB.",
+      "howTitle": "Upload your CV with the application",
+      "howText": "Open Apply Online, complete the steps, and attach your resume or CV on the documents step. The recruitment team reviews the saved application and files together."
+    },
+    "applyOnline": {
+      "title": "Apply Online",
+      "summary": "Complete the delivery driver application and receive a reference number."
+    }
+  },
+  "partners": {
+    "eyebrow": "Partners",
+    "title": "Work with OctaFleets Contracting",
+    "intro": "We partner with businesses that need delivery capacity, environmental support, or PRO documentation handled with a clear process.",
+    "workEyebrow": "Partnerships",
+    "workTitle": "A practical partner for daily operations",
+    "workText": "Tell us what your operation needs. The team can discuss fleet support, last-mile delivery, compliance assistance, or documentation services.",
+    "contact": "Contact the team",
+    "items": [
+      {
+        "title": "Delivery partners",
+        "text": "Use fleet management, driver supply, last-mile delivery, or B2B supply support."
+      },
+      {
+        "title": "Compliance partners",
+        "text": "Ask for help with waste permits, environmental approvals, and compliance follow-up."
+      },
+      {
+        "title": "Business administration partners",
+        "text": "Use PRO services for visas, QID, CR renewal, labour approvals, trade licences, and documentation."
+      }
+    ]
+  },
   "apply": {
     "eyebrow": "Application",
-    "title": "Rider application",
+    "title": "Apply online",
     "intro": "Complete each step, review your details, and submit the application. A reference number is shown after the recruitment system saves it.",
     "progress": "Application progress",
     "requiredHint": "Required fields are marked with an asterisk. Your answers stay on this page until the application is saved.",

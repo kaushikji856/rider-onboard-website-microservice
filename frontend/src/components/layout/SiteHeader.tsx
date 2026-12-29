@@ -1,22 +1,37 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useLocation } from 'react-router-dom'
 import { navItems } from '../../content/siteContent.ts'
 import { ApplyLink } from '../ui/ApplyLink.tsx'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
 
 export function SiteHeader() {
   const { t } = useTranslation()
+  const location = useLocation()
   const [menuOpen, setMenuOpen] = useState(false)
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
+
+  useEffect(() => {
+    setMenuOpen(false)
+    setOpenGroup(null)
+  }, [location.pathname])
+
+  function closeMenu() {
+    setMenuOpen(false)
+    setOpenGroup(null)
+  }
 
   return (
     <header className="site-header">
       <div className="container site-header-inner">
-        <Link className="brand" to="/" onClick={() => setMenuOpen(false)}>
-          <span className="brand-mark" aria-hidden="true">
-            {t('brand.mark')}
-          </span>
-          <span>{t('brand.name')}</span>
+        <Link className="brand" to="/" onClick={closeMenu}>
+          <img
+            className="brand-logo"
+            src="/images/octafleets-logo-header.jpg"
+            alt={t('brand.name')}
+            width="168"
+            height="56"
+          />
         </Link>
 
         <nav
@@ -24,14 +39,42 @@ export function SiteHeader() {
           className={`site-nav ${menuOpen ? 'is-open' : ''}`}
           aria-label={t('nav.primary')}
         >
-          {navItems.map((item) => (
-            <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
-              {t(item.labelKey)}
-            </a>
-          ))}
-          <NavLink to="/apply" onClick={() => setMenuOpen(false)}>
-            {t('nav.application')}
-          </NavLink>
+          {navItems.map((item) =>
+            'children' in item ? (
+              <div
+                key={item.to}
+                className={`nav-group ${openGroup === item.to ? 'is-open' : ''}`}
+              >
+                <div className="nav-group-heading">
+                  <NavLink to={item.to} onClick={closeMenu}>
+                    {t(item.labelKey)}
+                  </NavLink>
+                  <button
+                    className="nav-group-toggle"
+                    type="button"
+                    aria-expanded={openGroup === item.to}
+                    aria-label={t('nav.openSubmenu', { section: t(item.labelKey) })}
+                    onClick={() =>
+                      setOpenGroup((current) => (current === item.to ? null : item.to))
+                    }
+                  >
+                    <span aria-hidden="true" />
+                  </button>
+                </div>
+                <div className="nav-submenu">
+                  {item.children.map((child) => (
+                    <NavLink key={child.to} to={child.to} onClick={closeMenu}>
+                      {t(child.labelKey)}
+                    </NavLink>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <NavLink key={item.to} to={item.to} onClick={closeMenu}>
+                {t(item.labelKey)}
+              </NavLink>
+            ),
+          )}
           <ApplyLink className="header-apply" />
         </nav>
 

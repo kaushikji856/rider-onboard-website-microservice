@@ -9,19 +9,25 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="container footer-grid">
         <div>
-          <p className="footer-brand">{t('brand.name')}</p>
+          <img
+            className="footer-logo"
+            src="/images/octafleets-logo-header.jpg"
+            alt={t('brand.name')}
+            width="180"
+            height="60"
+          />
           <p>{t('footer.summary')}</p>
         </div>
         <div>
           <p className="footer-heading">{t('footer.explore')}</p>
           <ul>
             {navItems.map((item) => (
-              <li key={item.href}>
-                <a href={item.href}>{t(item.labelKey)}</a>
+              <li key={item.to}>
+                <Link to={item.to}>{t(item.labelKey)}</Link>
               </li>
             ))}
             <li>
-              <Link to="/apply">{t('nav.applyNow')}</Link>
+              <Link to="/apply">{t('nav.applyOnline')}</Link>
             </li>
           </ul>
         </div>

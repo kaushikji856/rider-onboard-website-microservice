@@ -1,8 +1,9 @@
 :root {
   --rr-navy: #0b1f3a;
   --rr-navy-deep: #071526;
-  --rr-orange: #ff6b1a;
-  --rr-orange-dark: #e85d04;
+  --rr-orange: #f0a03a;
+  --rr-orange-dark: #d9841c;
+  --rr-teal: #5ec4d4;
   --rr-white: #ffffff;
   --rr-mist: #f4f7fb;
   --rr-line: #d9e1ea;
@@ -146,6 +147,21 @@ html[lang="ar"] .process-list span {
   letter-spacing: 0.04em;
 }
 
+.brand-logo,
+.footer-logo {
+  display: block;
+  width: auto;
+  height: 58px;
+  object-fit: contain;
+  background: #111;
+  border-radius: 0.45rem;
+}
+
+.footer-logo {
+  height: 72px;
+  margin-bottom: 0.9rem;
+}
+
 .header-tools {
   display: flex;
   align-items: center;
@@ -193,6 +209,63 @@ html[lang="ar"] .process-list span {
 .site-nav a:focus-visible,
 .site-nav a.active {
   color: var(--rr-white);
+}
+
+.nav-group {
+  position: relative;
+}
+
+.nav-group-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.nav-group-toggle {
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 0;
+  background: transparent;
+  padding: 0;
+}
+
+.nav-group-toggle span {
+  display: block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: 0 auto;
+  border-inline-end: 2px solid rgba(255, 255, 255, 0.8);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.8);
+  transform: rotate(45deg);
+}
+
+.nav-submenu {
+  display: none;
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(100% + 0.55rem);
+  min-width: 15rem;
+  padding: 0.55rem;
+  border-radius: 0.8rem;
+  background: #0d213b;
+  box-shadow: var(--rr-shadow);
+  z-index: 12;
+}
+
+.nav-group:hover .nav-submenu,
+.nav-group.is-open .nav-submenu {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.nav-submenu a {
+  padding: 0.45rem 0.6rem;
+  border-radius: 0.5rem;
+}
+
+.nav-submenu a:hover,
+.nav-submenu a:focus-visible {
+  background: rgba(255, 255, 255, 0.08);
 }
 
 .menu-toggle {
@@ -342,14 +415,17 @@ html[lang="ar"] .process-list span {
 }
 
 .hero-media img,
+.hero-media video,
 .why-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.hero-media img {
+.hero-media img,
+.hero-media video {
   min-height: 420px;
+  background: #071526;
 }
 
 .section {
@@ -439,6 +515,90 @@ html[lang="ar"] .process-list span {
   margin: 0;
   color: var(--rr-muted);
   line-height: 1.65;
+}
+
+.info-card a,
+.service-panel a,
+.page-back a {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: var(--rr-orange-dark);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.page-banner {
+  background:
+    radial-gradient(circle at top right, rgba(94, 196, 212, 0.18), transparent 34%),
+    linear-gradient(160deg, var(--rr-navy-deep), var(--rr-navy) 58%, #123056);
+  color: var(--rr-white);
+  padding: 3.4rem 0 3rem;
+}
+
+.page-banner h1 {
+  color: var(--rr-white);
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  margin: 0.3rem 0 0.8rem;
+}
+
+.page-banner p:last-child {
+  max-width: 42rem;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.78);
+  line-height: 1.7;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.service-stack {
+  display: grid;
+  gap: 1.2rem;
+}
+
+.service-panel,
+.vacancy-card {
+  display: grid;
+  gap: 1.4rem;
+  padding: 1.5rem;
+  background: var(--rr-white);
+  border: 1px solid var(--rr-line);
+  border-radius: 1.2rem;
+  box-shadow: 0 10px 24px rgba(11, 31, 58, 0.05);
+}
+
+.service-panel {
+  grid-template-columns: 0.9fr 1.1fr;
+}
+
+.service-panel ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.service-panel li {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.service-panel span,
+.vacancy-card p {
+  color: var(--rr-muted);
+  line-height: 1.65;
+}
+
+.careers-teaser .hero-actions {
+  margin-top: 0;
+}
+
+.page-back {
+  margin-top: 1.6rem;
 }
 
 .why-grid {
@@ -694,6 +854,19 @@ html[lang="ar"] .process-list span {
     display: flex;
   }
 
+  .nav-submenu {
+    position: static;
+    min-width: 0;
+    margin-top: 0.4rem;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .card-grid,
+  .service-panel {
+    grid-template-columns: 1fr;
+  }
+
   .site-header-inner {
     flex-wrap: wrap;
   }
@@ -709,6 +882,7 @@ html[lang="ar"] .process-list span {
   }
 
   .hero-media img,
+  .hero-media video,
   .why-media img {
     min-height: 280px;
   }
