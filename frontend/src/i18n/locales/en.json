@@ -170,6 +170,16 @@
     "staffLogin": "Staff login",
     "rights": "© {{year}} {{brand}}. All rights reserved."
   },
+  "homeRideVideos": {
+    "eyebrow": "On the road",
+    "title": "See delivery riders in motion",
+    "text": "Sample YouTube clips of riders on city routes. These are temporary demo videos and can be replaced with OctaFleets footage later.",
+    "items": {
+      "london": "City delivery ride through London",
+      "manhattan": "Bike delivery ride in Manhattan",
+      "pov": "Food delivery ride from the rider view"
+    }
+  },
   "homeServices": {
     "eyebrow": "Our services",
     "title": "Support for fleets, compliance, and business operations",
