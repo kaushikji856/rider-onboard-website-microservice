@@ -41,16 +41,13 @@ export function AdminLayout() {
       <aside className={`admin-sidebar ${menuOpen ? 'is-open' : ''}`}>
         <div className="admin-sidebar-brand">
           <img
-            className="brand-logo"
+            className="admin-sidebar-logo"
             src="/images/octafleets-logo-header.jpg"
             alt=""
-            width="120"
-            height="40"
+            width="220"
+            height="124"
           />
-          <div>
-            <strong>{t('brand.name')}</strong>
-            <p>{t('dashboard.portal')}</p>
-          </div>
+          <strong>{t('brand.name')}</strong>
         </div>
         <nav className="admin-nav" aria-label={t('dashboard.navLabel')}>
           {NAV_ITEMS.map((item) => (
