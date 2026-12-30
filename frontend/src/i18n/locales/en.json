@@ -163,6 +163,12 @@
     "hoursValue": "Monday to Friday, 9:00 to 18:00",
     "officeValue": "OctaFleets Contracting, 120 Harbour Street"
   },
+  "notFound": {
+    "eyebrow": "Page not found",
+    "title": "This page is not available",
+    "text": "The address may be mistyped, or the page may have moved. Return to the homepage to continue.",
+    "home": "Back to homepage"
+  },
   "footer": {
     "summary": "Delivery services, environmental support, and PRO documentation, with a careers path for delivery drivers.",
     "explore": "Explore",

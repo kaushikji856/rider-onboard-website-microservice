@@ -12,6 +12,7 @@ import { ContactPage } from './routes/ContactPage.tsx'
 import { DeliveryJobsPage } from './routes/DeliveryJobsPage.tsx'
 import { HomePage } from './routes/HomePage.tsx'
 import { JobRequirementsPage } from './routes/JobRequirementsPage.tsx'
+import { NotFoundPage } from './routes/NotFoundPage.tsx'
 import { PartnersPage } from './routes/PartnersPage.tsx'
 import { ServiceCategoryPage } from './routes/ServiceCategoryPage.tsx'
 import { ServiceEnquiryPage } from './routes/ServiceEnquiryPage.tsx'
@@ -56,6 +57,7 @@ export default function App() {
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/apply" element={<ApplyPage />} />
             <Route path="/admin/login" element={<AdminLoginPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Route>
           <Route
             path="/admin"
