@@ -36,7 +36,7 @@ export function BannerVisual({ visual }: { visual: BannerVisualKey }) {
 
   return (
     <figure className="page-banner-visual">
-      <img src={asset.src} alt={t(asset.altKey)} width="320" height="240" />
+      <img src={asset.src} alt={t(asset.altKey)} width="420" height="315" />
     </figure>
   )
 }

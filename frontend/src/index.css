@@ -535,8 +535,8 @@ html[lang="ar"] .process-list span {
 .page-banner-inner,
 .application-hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(12rem, 18.5rem);
-  gap: 1.6rem;
+  grid-template-columns: minmax(0, 1.15fr) minmax(16rem, 0.85fr);
+  gap: 2rem;
   align-items: center;
 }
 
@@ -555,13 +555,10 @@ html[lang="ar"] .process-list span {
 
 .page-banner-visual {
   margin: 0;
-  width: 100%;
-  max-width: 18.5rem;
-  justify-self: end;
   overflow: hidden;
-  border-radius: 1rem;
+  border-radius: 1.15rem;
   border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
   background: rgba(7, 21, 38, 0.35);
 }
 
@@ -955,11 +952,6 @@ html[lang="ar"] .process-list span {
   .application-hero,
   .process-list {
     grid-template-columns: 1fr;
-  }
-
-  .page-banner-visual {
-    max-width: 16.5rem;
-    justify-self: start;
   }
 
   .hero-media img,
