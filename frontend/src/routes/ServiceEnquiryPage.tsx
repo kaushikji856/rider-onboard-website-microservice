@@ -331,7 +331,7 @@ export function ServiceEnquiryPage() {
                   </div>
                   {!mobileVerified ? (
                     <>
-                      {import.meta.env.DEV ? <p className="application-hint">{t('apply.otpDevHint')}</p> : null}
+                      <p className="application-hint">{t('apply.otpDevHint')}</p>
                       <label className="application-field">
                         <span className="form-label">{t('form.mobileOtp')} *</span>
                         <div className="application-otp-verify">

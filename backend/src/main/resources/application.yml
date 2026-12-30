@@ -92,5 +92,5 @@ app:
     resend-cooldown: 60s
     max-sends-per-hour: 5
     max-verify-attempts: 5
-    dev-bypass-enabled: ${OTP_DEV_BYPASS_ENABLED:false}
+    dev-bypass-enabled: ${OTP_DEV_BYPASS_ENABLED:true}
     dev-bypass-code: ${OTP_DEV_BYPASS_CODE:000000}
