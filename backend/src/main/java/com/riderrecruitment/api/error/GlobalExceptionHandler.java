@@ -12,6 +12,9 @@ import com.riderrecruitment.application.exception.DocumentNotFoundException;
 import com.riderrecruitment.application.exception.InvalidStatusTransitionException;
 import com.riderrecruitment.application.exception.DocumentTooLargeException;
 import com.riderrecruitment.application.exception.DuplicateApplicationReferenceException;
+import com.riderrecruitment.application.exception.DuplicateEnquiryReferenceException;
+import com.riderrecruitment.application.exception.EnquiryNotFoundException;
+import com.riderrecruitment.application.exception.EnquiryValidationException;
 import com.riderrecruitment.application.exception.MobileOtpException;
 import com.riderrecruitment.application.exception.UnsupportedDocumentException;
 import org.springframework.http.HttpStatus;
@@ -80,6 +83,21 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ApplicationValidationException.class)
     public ResponseEntity<ApiErrorResponse> handleValidation(ApplicationValidationException exception) {
         return ResponseEntity.badRequest().body(ApiErrorResponse.of(exception.getMessage(), exception.getErrors()));
+    }
+
+    @ExceptionHandler(EnquiryValidationException.class)
+    public ResponseEntity<ApiErrorResponse> handleEnquiryValidation(EnquiryValidationException exception) {
+        return ResponseEntity.badRequest().body(ApiErrorResponse.of(exception.getMessage(), exception.getErrors()));
+    }
+
+    @ExceptionHandler(EnquiryNotFoundException.class)
+    public ResponseEntity<ApiErrorResponse> handleEnquiryNotFound(EnquiryNotFoundException exception) {
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(ApiErrorResponse.of(exception.getMessage()));
+    }
+
+    @ExceptionHandler(DuplicateEnquiryReferenceException.class)
+    public ResponseEntity<ApiErrorResponse> handleDuplicateEnquiryReference(DuplicateEnquiryReferenceException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(ApiErrorResponse.of(exception.getMessage()));
     }
 
     @ExceptionHandler(MobileOtpException.class)

@@ -196,6 +196,8 @@ html[lang="ar"] .process-list span {
   gap: 0.85rem;
   flex-wrap: wrap;
   justify-content: flex-end;
+  margin-inline-start: auto;
+  margin-inline-end: 1.5rem;
 }
 
 .site-nav a {
@@ -327,11 +329,6 @@ html[lang="ar"] .process-list span {
 .btn-ghost-dark {
   border-color: var(--rr-navy);
   color: var(--rr-navy);
-}
-
-.header-apply {
-  min-height: 42px;
-  padding-inline: 1rem;
 }
 
 .hero-section {
@@ -535,17 +532,53 @@ html[lang="ar"] .process-list span {
   padding: 3.4rem 0 3rem;
 }
 
+.page-banner-inner,
+.application-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(12rem, 18.5rem);
+  gap: 1.6rem;
+  align-items: center;
+}
+
 .page-banner h1 {
   color: var(--rr-white);
   font-size: clamp(2rem, 4vw, 3.2rem);
   margin: 0.3rem 0 0.8rem;
 }
 
-.page-banner p:last-child {
+.page-banner-copy p:last-child {
   max-width: 42rem;
   margin: 0;
   color: rgba(255, 255, 255, 0.78);
   line-height: 1.7;
+}
+
+.page-banner-visual {
+  margin: 0;
+  width: 100%;
+  max-width: 18.5rem;
+  justify-self: end;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24);
+  background: rgba(7, 21, 38, 0.35);
+}
+
+.page-banner-visual img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.application-hero {
+  margin-bottom: 1.5rem;
+}
+
+.application-hero .page-banner-visual {
+  border-color: var(--rr-line);
+  box-shadow: var(--rr-shadow);
 }
 
 .card-grid {
@@ -887,6 +920,7 @@ html[lang="ar"] .process-list span {
     background: var(--rr-navy-deep);
     flex-direction: column;
     align-items: stretch;
+    margin-inline: 0;
   }
 
   .site-nav.is-open {
@@ -917,8 +951,15 @@ html[lang="ar"] .process-list span {
   .contact-grid,
   .faq-layout,
   .footer-grid,
+  .page-banner-inner,
+  .application-hero,
   .process-list {
     grid-template-columns: 1fr;
+  }
+
+  .page-banner-visual {
+    max-width: 16.5rem;
+    justify-self: start;
   }
 
   .hero-media img,
@@ -935,7 +976,7 @@ html[lang="ar"] .process-list span {
 
 .application-intro {
   max-width: 42rem;
-  margin-bottom: 1.5rem;
+  margin-bottom: 0;
 }
 
 .application-intro h1,
@@ -1538,6 +1579,85 @@ html[lang="ar"] .process-list span {
 .status-shortlisted { background: #f4ebff; color: #6941c6; }
 .status-approved { background: #e7f8ef; color: #067647; }
 .status-rejected { background: #fdecec; color: #b42318; }
+.status-new { background: #fff1e8; color: #b54708; }
+.status-replied { background: #e7f8ef; color: #067647; }
+
+.enquiry-kpi-grid {
+  margin-bottom: 1rem;
+}
+
+.enquiry-kpi-grid .admin-kpi-card {
+  border: 1px solid var(--rr-line);
+  text-align: start;
+  cursor: pointer;
+}
+
+.enquiry-filters {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.enquiry-filters .btn {
+  justify-self: start;
+}
+
+.enquiry-contact-meta {
+  color: var(--rr-muted);
+  font-size: 0.88rem;
+  margin-top: 0.2rem;
+}
+
+.enquiry-reference {
+  font-size: 1.05rem;
+}
+
+.enquiry-original-message,
+.enquiry-bubble p {
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+.enquiry-thread {
+  list-style: none;
+  margin: 0 0 1.2rem;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+
+.enquiry-bubble {
+  padding: 0.9rem 1rem;
+  border-radius: 0.9rem;
+  background: #f4f7fb;
+  border: 1px solid var(--rr-line);
+}
+
+.enquiry-bubble-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem 0.9rem;
+  margin-bottom: 0.45rem;
+  color: var(--rr-muted);
+  font-size: 0.88rem;
+}
+
+.enquiry-composer {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.enquiry-composer label {
+  display: grid;
+  gap: 0.35rem;
+  font-weight: 600;
+}
+
+.enquiry-composer textarea {
+  min-height: 8rem;
+  border: 1px solid var(--rr-line);
+  border-radius: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  font: inherit;
+}
 
 @media (max-width: 991px) {
   .admin-shell {
@@ -1563,7 +1683,8 @@ html[lang="ar"] .process-list span {
 
   .admin-kpi-grid,
   .admin-details-grid,
-  .admin-filters {
+  .admin-filters,
+  .enquiry-filters {
     grid-template-columns: 1fr;
   }
 

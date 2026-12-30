@@ -1,4 +1,5 @@
 import { BrowserRouter, Outlet, Route, Routes } from 'react-router-dom'
+import { ScrollToTop } from './components/layout/ScrollToTop.tsx'
 import { SiteLayout } from './components/layout/SiteLayout.tsx'
 import { ProtectedRoute } from './components/auth/ProtectedRoute.tsx'
 import { AdminLayout } from './components/admin/AdminLayout.tsx'
@@ -20,6 +21,8 @@ import { VacanciesPage } from './routes/VacanciesPage.tsx'
 import { AdminApplicationDetailsPage } from './routes/admin/AdminApplicationDetailsPage.tsx'
 import { AdminApplicationsPage } from './routes/admin/AdminApplicationsPage.tsx'
 import { AdminDashboardPage } from './routes/admin/AdminDashboardPage.tsx'
+import { AdminEnquiriesPage } from './routes/admin/AdminEnquiriesPage.tsx'
+import { AdminEnquiryDetailsPage } from './routes/admin/AdminEnquiryDetailsPage.tsx'
 import { AdminNotificationsPage } from './routes/admin/AdminNotificationsPage.tsx'
 import { AdminAnalyticsPage } from './routes/admin/AdminAnalyticsPage.tsx'
 import { AdminSettingsPage } from './routes/admin/AdminSettingsPage.tsx'
@@ -35,6 +38,7 @@ function PublicLayout() {
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <AdminAuthProvider>
         <Routes>
           <Route element={<PublicLayout />}>
@@ -64,6 +68,8 @@ export default function App() {
             <Route index element={<AdminDashboardPage />} />
             <Route path="applications" element={<AdminApplicationsPage />} />
             <Route path="applications/:id" element={<AdminApplicationDetailsPage />} />
+            <Route path="enquiries" element={<AdminEnquiriesPage />} />
+            <Route path="enquiries/:id" element={<AdminEnquiryDetailsPage />} />
             <Route path="notifications" element={<AdminNotificationsPage />} />
             <Route path="analytics" element={<AdminAnalyticsPage />} />
             <Route path="settings" element={<AdminSettingsPage />} />

@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { navItems } from '../../content/siteContent.ts'
-import { ApplyLink } from '../ui/ApplyLink.tsx'
 import { LanguageSwitcher } from './LanguageSwitcher.tsx'
 
 export function SiteHeader() {
@@ -75,7 +74,6 @@ export function SiteHeader() {
               </NavLink>
             ),
           )}
-          <ApplyLink className="header-apply" />
         </nav>
 
         <div className="header-tools">

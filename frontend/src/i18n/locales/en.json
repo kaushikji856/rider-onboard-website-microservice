@@ -192,6 +192,11 @@
     "text": "Current hiring is open for delivery drivers. Review the role, check the requirements, upload your CV, and apply online.",
     "view": "View careers"
   },
+  "banners": {
+    "aboutAlt": "OctaFleets coordinator reviewing delivery routes beside a scooter on the Doha waterfront",
+    "servicesAlt": "Delivery rider handing a parcel to a client outside a modern office with a fleet van nearby",
+    "partnersAlt": "Business partners shaking hands in an office with a fleet operations dashboard on a laptop"
+  },
   "about": {
     "eyebrow": "About Us",
     "title": "OctaFleets Contracting",
@@ -226,23 +231,26 @@
     "enquiry": {
       "title": "Enquire about {{service}}",
       "formTitle": "Send a service enquiry",
-      "formIntro": "Tell us what you need for this service. The team will follow up using the details you provide.",
+      "formIntro": "Tell us what you need for this service. Verify your mobile number with the OTP, then send the enquiry.",
       "service": "Service",
       "fullName": "Full name",
       "company": "Company",
       "email": "Email address",
       "mobile": "Mobile number",
       "message": "How can we help?",
-      "submit": "Send enquiry",
       "subject": "Service enquiry",
       "fullNameRequired": "Enter your full name.",
       "emailRequired": "Enter your email address.",
       "emailInvalid": "Enter a valid email address.",
       "mobileRequired": "Enter your mobile number.",
       "messageRequired": "Enter a short message about this service.",
-      "readyTitle": "Your enquiry is ready to send",
-      "readyText": "Your email app should open with this service enquiry. If it does not, use the link below.",
-      "openEmail": "Open email enquiry"
+      "submit": "Send enquiry",
+      "submitting": "Sending enquiry…",
+      "savedTitle": "Enquiry received",
+      "savedText": "Thank you. The team has your service enquiry and will follow up using the verified contact details.",
+      "reference": "Enquiry reference",
+      "failed": "The enquiry could not be sent. Your details are still on this page.",
+      "unreachable": "The enquiry service could not be reached. Your details are still on this page."
     },
     "delivery": {
       "title": "Delivery Services",
@@ -610,6 +618,7 @@
     "nav": {
       "dashboard": "Dashboard",
       "applications": "Applications",
+      "enquiries": "Service Enquiries",
       "newApplications": "New Applications",
       "underReview": "Under Review",
       "shortlisted": "Shortlisted",
@@ -806,5 +815,63 @@
     "referenceTooLong": "Application reference must be 32 characters or fewer.",
     "invalidLanguage": "Select a supported report language.",
     "exportTooLarge": "The export exceeds the maximum of 5000 applications. Narrow the filters."
+  },
+  "enquiries": {
+    "title": "Service enquiries",
+    "intro": "Review incoming service enquiries, open each request, and reply when you want to follow up.",
+    "detailsTitle": "Enquiry details",
+    "searchPlaceholder": "Reference, name, email, mobile, company or service",
+    "service": "Service",
+    "allServices": "All services",
+    "sortName": "Contact name",
+    "sortReference": "Enquiry reference",
+    "empty": "No enquiries match the current filters.",
+    "open": "Open enquiry",
+    "pageStatus": "Page {{page}} of {{pages}} · {{total}} enquiries",
+    "backToList": "Back to enquiries",
+    "loadError": "The enquiry inbox could not be loaded.",
+    "detailsError": "The enquiry details could not be loaded.",
+    "contactSection": "Contact",
+    "enquirySection": "Enquiry",
+    "messageSection": "Original message",
+    "threadSection": "Replies",
+    "language": "Preferred language",
+    "notProvided": "Not provided",
+    "noReplies": "No reply has been sent yet. You can reply below if you want to follow up.",
+    "replyLabel": "Reply to this enquiry",
+    "replyPlaceholder": "Write a professional reply for the enquirer.",
+    "sendReply": "Send reply",
+    "replying": "Sending reply…",
+    "replyRequired": "Enter a reply.",
+    "replyTooLong": "Reply must be 4000 characters or fewer.",
+    "replyError": "The reply could not be saved.",
+    "replySent": "Reply saved and emailed to the enquirer.",
+    "replySavedEmailFailed": "Reply saved. The email could not be sent.",
+    "replySavedEmailSkipped": "Reply saved. Email delivery is currently unavailable, so the reply is stored in the inbox.",
+    "kpi": {
+      "total": "All enquiries",
+      "new": "New enquiries",
+      "replied": "Replied"
+    },
+    "status": {
+      "NEW": "New",
+      "REPLIED": "Replied"
+    },
+    "emailStatus": {
+      "SENT": "Emailed",
+      "FAILED": "Email failed",
+      "SKIPPED": "Saved without email"
+    },
+    "columns": {
+      "reference": "Enquiry reference",
+      "contact": "Contact",
+      "service": "Service",
+      "received": "Received"
+    },
+    "invalidService": "Select a valid service.",
+    "invalidStatus": "Select a valid enquiry status.",
+    "fullNameLength": "Full name must be 200 characters or fewer.",
+    "companyLength": "Company must be 200 characters or fewer.",
+    "messageLength": "Message must be 2000 characters or fewer."
   }
 }

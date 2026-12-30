@@ -55,6 +55,7 @@ public class SecurityConfig {
                                 "/api/v1/applications",
                                 "/api/v1/applications/mobile-otp",
                                 "/api/v1/applications/mobile-otp/**",
+                                "/api/v1/enquiries",
                                 "/actuator/health",
                                 "/actuator/health/**"
                         ))
@@ -67,6 +68,7 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/v1/applications").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/applications/mobile-otp").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/applications/mobile-otp/verify").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/enquiries").permitAll()
                         .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/admin/auth/csrf").permitAll()

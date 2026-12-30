@@ -8,6 +8,7 @@ import { markLoggedOutNotice } from '../../features/admin/adminSession.ts'
 const NAV_ITEMS = [
   { to: '/admin', key: 'dashboard.nav.dashboard', end: true },
   { to: '/admin/applications', key: 'dashboard.nav.applications', end: true },
+  { to: '/admin/enquiries', key: 'dashboard.nav.enquiries', end: true },
   { to: '/admin/applications?status=SUBMITTED', key: 'dashboard.nav.newApplications' },
   { to: '/admin/applications?status=UNDER_REVIEW', key: 'dashboard.nav.underReview' },
   { to: '/admin/applications?status=SHORTLISTED', key: 'dashboard.nav.shortlisted' },
