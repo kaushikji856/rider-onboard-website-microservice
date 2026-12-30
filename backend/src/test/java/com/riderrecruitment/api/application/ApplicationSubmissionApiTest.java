@@ -6,7 +6,9 @@ import com.riderrecruitment.AbstractPostgresIntegrationTest;
 import com.riderrecruitment.infrastructure.persistence.entity.ApplicationEntity;
 import com.riderrecruitment.infrastructure.persistence.repository.ApplicationRepository;
 import com.riderrecruitment.infrastructure.persistence.repository.DocumentRepository;
+import com.riderrecruitment.infrastructure.sms.MockSmsSender;
 import com.riderrecruitment.support.TestDocuments;
+import com.riderrecruitment.support.TestMobileOtp;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -41,6 +43,9 @@ class ApplicationSubmissionApiTest extends AbstractPostgresIntegrationTest {
 
     @Autowired
     private DocumentRepository documentRepository;
+
+    @Autowired
+    private MockSmsSender mockSmsSender;
 
     @Test
     void submitsAValidApplicationAndPersistsIt() throws Exception {
@@ -115,7 +120,27 @@ class ApplicationSubmissionApiTest extends AbstractPostgresIntegrationTest {
                 .andExpect(header().string("Access-Control-Allow-Origin", "http://localhost:5173"));
     }
 
-    private MockMultipartHttpServletRequestBuilder validSubmission() {
+    @Test
+    void rejectsSubmissionWithoutMobileOtpVerification() throws Exception {
+        mockMvc.perform(submissionWithoutOtp()
+                        .file(TestDocuments.pdf("resume", "cv.pdf")))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.errors.mobileOtp").isNotEmpty());
+    }
+
+    private MockMultipartHttpServletRequestBuilder validSubmission() throws Exception {
+        MockMultipartHttpServletRequestBuilder request = submissionWithoutOtp();
+        request.param("mobileVerificationToken", TestMobileOtp.verifiedToken(
+                mockMvc,
+                objectMapper,
+                mockSmsSender,
+                "+971",
+                "501234567"
+        ));
+        return request;
+    }
+
+    private MockMultipartHttpServletRequestBuilder submissionWithoutOtp() {
         MockMultipartHttpServletRequestBuilder request = multipart("/api/v1/applications");
         request.param("fullLegalName", "Amina Rahman");
         request.param("dateOfBirth", "1994-05-12");

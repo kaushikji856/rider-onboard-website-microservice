@@ -13,6 +13,7 @@ import { HomePage } from './routes/HomePage.tsx'
 import { JobRequirementsPage } from './routes/JobRequirementsPage.tsx'
 import { PartnersPage } from './routes/PartnersPage.tsx'
 import { ServiceCategoryPage } from './routes/ServiceCategoryPage.tsx'
+import { ServiceEnquiryPage } from './routes/ServiceEnquiryPage.tsx'
 import { ServicesPage } from './routes/ServicesPage.tsx'
 import { UploadCvPage } from './routes/UploadCvPage.tsx'
 import { VacanciesPage } from './routes/VacanciesPage.tsx'
@@ -41,6 +42,7 @@ export default function App() {
             <Route path="/about" element={<AboutPage />} />
             <Route path="/services" element={<ServicesPage />} />
             <Route path="/services/:category" element={<ServiceCategoryPage />} />
+            <Route path="/services/:category/enquire/:item" element={<ServiceEnquiryPage />} />
             <Route path="/careers" element={<CareersPage />} />
             <Route path="/careers/vacancies" element={<VacanciesPage />} />
             <Route path="/careers/delivery-driver-jobs" element={<DeliveryJobsPage />} />

@@ -1,13 +1,16 @@
 package com.riderrecruitment.application.submission;
 
 import com.riderrecruitment.AbstractPostgresIntegrationTest;
+import com.riderrecruitment.application.otp.MobileOtpService;
 import com.riderrecruitment.domain.application.ApplicationStatus;
 import com.riderrecruitment.infrastructure.persistence.entity.ApplicationEntity;
 import com.riderrecruitment.infrastructure.persistence.repository.ApplicantRepository;
 import com.riderrecruitment.infrastructure.persistence.repository.ApplicationRepository;
 import com.riderrecruitment.infrastructure.persistence.repository.ApplicationStatusHistoryRepository;
 import com.riderrecruitment.infrastructure.persistence.repository.DocumentRepository;
+import com.riderrecruitment.infrastructure.sms.MockSmsSender;
 import com.riderrecruitment.support.TestDocuments;
+import com.riderrecruitment.support.TestMobileOtp;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -34,10 +37,23 @@ class ApplicationSubmissionPersistenceTest extends AbstractPostgresIntegrationTe
     @Autowired
     private ApplicationStatusHistoryRepository statusHistoryRepository;
 
+    @Autowired
+    private MobileOtpService mobileOtpService;
+
+    @Autowired
+    private MockSmsSender mockSmsSender;
+
     @Test
     void savesApplicantApplicationDocumentsAndHistoryTransactionally() {
         long applicantsBefore = applicantRepository.count();
         long applicationsBefore = applicationRepository.count();
+
+        String verificationToken = TestMobileOtp.verifiedToken(
+                mobileOtpService,
+                mockSmsSender,
+                "+971",
+                "501234567"
+        );
 
         SubmittedApplication submitted = submissionService.submit(new ApplicationSubmissionCommand(
                 "Amina Rahman",
@@ -59,7 +75,8 @@ class ApplicationSubmissionPersistenceTest extends AbstractPostgresIntegrationTe
                 TestDocuments.png("profilePhoto", "profile.png"),
                 TestDocuments.xls("drivingLicenceDocument", "licence.xls"),
                 null,
-                "ar"
+                "ar",
+                verificationToken
         ));
 
         ApplicationEntity application = applicationRepository

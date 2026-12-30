@@ -1,15 +1,17 @@
 export const COUNTRY_CODES = [
-  { value: '+1', label: '+1' },
-  { value: '+44', label: '+44' },
-  { value: '+91', label: '+91' },
-  { value: '+971', label: '+971' },
-  { value: '+61', label: '+61' },
-  { value: '+49', label: '+49' },
-  { value: '+33', label: '+33' },
-  { value: '+27', label: '+27' },
+  { value: '+974', country: 'Qatar' },
+  { value: '+1', country: 'United States' },
+  { value: '+44', country: 'United Kingdom' },
+  { value: '+91', country: 'India' },
+  { value: '+971', country: 'United Arab Emirates' },
+  { value: '+61', country: 'Australia' },
+  { value: '+49', country: 'Germany' },
+  { value: '+33', country: 'France' },
+  { value: '+27', country: 'South Africa' },
 ] as const
 
 export const COUNTRIES = [
+  'Qatar',
   'United Arab Emirates',
   'United Kingdom',
   'United States',
@@ -23,6 +25,7 @@ export const COUNTRIES = [
 ] as const
 
 export const NATIONALITIES = [
+  'Qatari',
   'Emirati',
   'British',
   'American',

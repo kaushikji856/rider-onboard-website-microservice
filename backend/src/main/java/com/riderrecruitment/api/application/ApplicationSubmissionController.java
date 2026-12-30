@@ -53,7 +53,8 @@ public class ApplicationSubmissionController {
                 profilePhoto,
                 drivingLicenceDocument,
                 documents,
-                request.getPreferredLanguage()
+                request.getPreferredLanguage(),
+                request.getMobileVerificationToken()
         ));
 
         return ResponseEntity.status(HttpStatus.CREATED).body(new ApplicationSubmissionResponse(

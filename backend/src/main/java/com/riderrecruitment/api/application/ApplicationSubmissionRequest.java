@@ -25,6 +25,7 @@ public class ApplicationSubmissionRequest {
     private String drivingLicenceAvailability;
     private Boolean consent;
     private String preferredLanguage;
+    private String mobileVerificationToken;
 
     public String getFullLegalName() {
         return fullLegalName;
@@ -152,5 +153,13 @@ public class ApplicationSubmissionRequest {
 
     public void setPreferredLanguage(String preferredLanguage) {
         this.preferredLanguage = preferredLanguage;
+    }
+
+    public String getMobileVerificationToken() {
+        return mobileVerificationToken;
+    }
+
+    public void setMobileVerificationToken(String mobileVerificationToken) {
+        this.mobileVerificationToken = mobileVerificationToken;
     }
 }

@@ -4,7 +4,9 @@ import com.riderrecruitment.application.document.DocumentContentValidator;
 import com.riderrecruitment.application.document.ValidatedDocument;
 import com.riderrecruitment.application.exception.ApplicationValidationException;
 import com.riderrecruitment.application.exception.DuplicateApplicationReferenceException;
+import com.riderrecruitment.application.exception.MobileOtpException;
 import com.riderrecruitment.application.exception.UnsupportedDocumentException;
+import com.riderrecruitment.application.otp.MobileOtpService;
 import com.riderrecruitment.application.reference.ApplicationReferenceGenerator;
 import com.riderrecruitment.application.storage.DocumentStorage;
 import com.riderrecruitment.application.storage.StoredDocument;
@@ -36,6 +38,7 @@ public class ApplicationSubmissionService {
     private final DocumentContentValidator documentContentValidator;
     private final DocumentStorage documentStorage;
     private final DocumentProperties documentProperties;
+    private final MobileOtpService mobileOtpService;
     private final Clock clock;
 
     public ApplicationSubmissionService(
@@ -45,6 +48,7 @@ public class ApplicationSubmissionService {
             DocumentContentValidator documentContentValidator,
             DocumentStorage documentStorage,
             DocumentProperties documentProperties,
+            MobileOtpService mobileOtpService,
             Clock clock
     ) {
         this.applicationRepository = applicationRepository;
@@ -53,6 +57,7 @@ public class ApplicationSubmissionService {
         this.documentContentValidator = documentContentValidator;
         this.documentStorage = documentStorage;
         this.documentProperties = documentProperties;
+        this.mobileOtpService = mobileOtpService;
         this.clock = clock;
     }
 
@@ -84,6 +89,15 @@ public class ApplicationSubmissionService {
         }
 
         List<ValidatedDocument> documents = validateDocuments(command);
+        try {
+            mobileOtpService.consume(
+                    command.countryCode(),
+                    command.mobileNumber(),
+                    command.mobileVerificationToken()
+            );
+        } catch (MobileOtpException exception) {
+            throw new ApplicationValidationException(exception.getErrors());
+        }
         String applicationReference = allocateReference();
         UUID applicantId = UUID.randomUUID();
         UUID applicationId = UUID.randomUUID();

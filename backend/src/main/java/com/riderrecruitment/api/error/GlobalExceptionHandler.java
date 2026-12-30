@@ -12,6 +12,7 @@ import com.riderrecruitment.application.exception.DocumentNotFoundException;
 import com.riderrecruitment.application.exception.InvalidStatusTransitionException;
 import com.riderrecruitment.application.exception.DocumentTooLargeException;
 import com.riderrecruitment.application.exception.DuplicateApplicationReferenceException;
+import com.riderrecruitment.application.exception.MobileOtpException;
 import com.riderrecruitment.application.exception.UnsupportedDocumentException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -79,6 +80,12 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(ApplicationValidationException.class)
     public ResponseEntity<ApiErrorResponse> handleValidation(ApplicationValidationException exception) {
         return ResponseEntity.badRequest().body(ApiErrorResponse.of(exception.getMessage(), exception.getErrors()));
+    }
+
+    @ExceptionHandler(MobileOtpException.class)
+    public ResponseEntity<ApiErrorResponse> handleMobileOtp(MobileOtpException exception) {
+        HttpStatus status = exception.isRateLimited() ? HttpStatus.TOO_MANY_REQUESTS : HttpStatus.BAD_REQUEST;
+        return ResponseEntity.status(status).body(ApiErrorResponse.of(exception.getMessage(), exception.getErrors()));
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)

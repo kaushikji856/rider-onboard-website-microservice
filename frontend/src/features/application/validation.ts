@@ -1,3 +1,4 @@
+import { isValidMobileNumber, mobileHintKey, normaliseMobileNumber } from './mobileRules.ts'
 import type {
   ApplicationErrors,
   ApplicationFormData,
@@ -7,7 +8,6 @@ import type {
 export const MAX_FILE_BYTES = 5 * 1024 * 1024
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-const MOBILE_PATTERN = /^[0-9]{6,14}$/
 
 function required(value: string, message: string): string | undefined {
   return value.trim() ? undefined : message
@@ -123,10 +123,10 @@ export function validateStep(step: ApplicationStepId, data: ApplicationFormData)
       }
     }
     errors.nationality = required(data.nationality, 'validation.nationalityRequired')
-    if (!data.mobileNumber.trim()) {
+    if (!normaliseMobileNumber(data.mobileNumber)) {
       errors.mobileNumber = 'validation.mobileRequired'
-    } else if (!MOBILE_PATTERN.test(data.mobileNumber.replace(/\s+/g, ''))) {
-      errors.mobileNumber = 'validation.mobileInvalid'
+    } else if (!isValidMobileNumber(data.countryCode, data.mobileNumber)) {
+      errors.mobileNumber = mobileHintKey(data.countryCode)
     }
     if (!data.email.trim()) {
       errors.email = 'validation.emailRequired'

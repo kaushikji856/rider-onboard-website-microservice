@@ -25,6 +25,7 @@ public record ApplicationSubmissionCommand(
         MultipartFile profilePhoto,
         MultipartFile drivingLicenceDocument,
         List<MultipartFile> additionalDocuments,
-        String preferredLanguage
+        String preferredLanguage,
+        String mobileVerificationToken
 ) {
 }

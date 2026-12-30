@@ -13,7 +13,7 @@ export type SubmissionFailure = {
   errors: ApplicationErrors
 }
 
-const APPLICATION_FIELDS = new Set<ApplicationField>([
+const APPLICATION_FIELDS = new Set<ApplicationField | 'mobileOtp'>([
   'fullLegalName',
   'dateOfBirth',
   'nationality',
@@ -28,6 +28,7 @@ const APPLICATION_FIELDS = new Set<ApplicationField>([
   'preferredWorkArrangement',
   'vehicleType',
   'drivingLicenceAvailability',
+  'mobileOtp',
   'resume',
   'profilePhoto',
   'drivingLicenceDocument',
@@ -37,6 +38,7 @@ const APPLICATION_FIELDS = new Set<ApplicationField>([
 export async function submitApplication(
   data: ApplicationFormData,
   preferredLanguage: string,
+  mobileVerificationToken: string,
 ): Promise<SubmittedApplication> {
   const formData = new FormData()
   formData.append('fullLegalName', data.fullLegalName.trim())
@@ -59,6 +61,7 @@ export async function submitApplication(
   if (preferredLanguage === 'en' || preferredLanguage === 'ar') {
     formData.append('preferredLanguage', preferredLanguage)
   }
+  formData.append('mobileVerificationToken', mobileVerificationToken)
   if (data.resume) {
     formData.append('resume', data.resume)
   }
@@ -113,6 +116,6 @@ export function readSubmissionFailure(error: unknown): SubmissionFailure {
   }
 }
 
-function isApplicationField(field: string): field is ApplicationField {
-  return APPLICATION_FIELDS.has(field as ApplicationField)
+function isApplicationField(field: string): field is ApplicationField | 'mobileOtp' {
+  return field === 'mobileOtp' || APPLICATION_FIELDS.has(field as ApplicationField)
 }

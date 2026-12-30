@@ -33,7 +33,7 @@ export interface ApplicationFormData {
 
 export type ApplicationField = keyof ApplicationFormData
 
-export type ApplicationErrors = Partial<Record<ApplicationField, string>>
+export type ApplicationErrors = Partial<Record<ApplicationField | 'mobileOtp', string>>
 
 export const APPLICATION_STEPS: { id: ApplicationStepId }[] = [
   { id: 'personal' },
@@ -47,7 +47,7 @@ export const EMPTY_APPLICATION: ApplicationFormData = {
   fullLegalName: '',
   dateOfBirth: '',
   nationality: '',
-  countryCode: '+1',
+  countryCode: '+974',
   mobileNumber: '',
   email: '',
   country: '',

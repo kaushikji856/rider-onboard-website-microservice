@@ -51,7 +51,13 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf
                         .csrfTokenRepository(csrfTokenRepository)
                         .csrfTokenRequestHandler(csrfRequestHandler)
-                        .ignoringRequestMatchers("/api/v1/applications", "/actuator/health", "/actuator/health/**"))
+                        .ignoringRequestMatchers(
+                                "/api/v1/applications",
+                                "/api/v1/applications/mobile-otp",
+                                "/api/v1/applications/mobile-otp/**",
+                                "/actuator/health",
+                                "/actuator/health/**"
+                        ))
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .httpBasic(AbstractHttpConfigurer::disable)
                 .formLogin(AbstractHttpConfigurer::disable)
@@ -59,6 +65,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/v1/applications").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/applications/mobile-otp").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/api/v1/applications/mobile-otp/verify").permitAll()
                         .requestMatchers(HttpMethod.GET, "/actuator/health", "/actuator/health/**").permitAll()
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/v1/admin/auth/csrf").permitAll()

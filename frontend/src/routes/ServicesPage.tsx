@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import { Link } from 'react-router-dom'
 import { PageBanner } from '../components/ui/PageBanner.tsx'
-import { serviceCategories } from '../content/siteContent.ts'
+import { serviceActionPath, serviceCategories } from '../content/siteContent.ts'
 
 type ServiceItem = {
   title: string
@@ -30,12 +30,21 @@ export function ServicesPage() {
                   <Link to={`/services/${category.slug}`}>{t('services.viewCategory')}</Link>
                 </div>
                 <ul>
-                  {items.map((item) => (
-                    <li key={item.title}>
-                      <strong>{item.title}</strong>
-                      <span>{item.text}</span>
-                    </li>
-                  ))}
+                  {items.map((item, index) => {
+                    const meta = category.items[index]
+                    const applyPath = meta && 'applyPath' in meta ? meta.applyPath : undefined
+                    return (
+                      <li key={item.title}>
+                        <strong>{item.title}</strong>
+                        <span>{item.text}</span>
+                        {meta ? (
+                          <Link to={serviceActionPath(category.slug, meta.slug, applyPath)}>
+                            {applyPath ? t('services.applyOnline') : t('services.enquire')}
+                          </Link>
+                        ) : null}
+                      </li>
+                    )
+                  })}
                 </ul>
               </article>
             )

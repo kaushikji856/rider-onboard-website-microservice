@@ -587,6 +587,11 @@ html[lang="ar"] .process-list span {
   gap: 0.2rem;
 }
 
+.service-panel li a,
+.info-card a {
+  justify-self: start;
+}
+
 .service-panel span,
 .vacancy-card p {
   color: var(--rr-muted);
@@ -993,8 +998,31 @@ html[lang="ar"] .process-list span {
 
 .application-phone {
   display: grid;
-  grid-template-columns: 8rem 1fr;
+  grid-template-columns: 13rem 1fr;
   gap: 0.8rem;
+}
+
+.application-otp {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.application-otp-actions,
+.application-otp-verify {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.application-otp-verify .form-control {
+  max-width: 10rem;
+}
+
+.application-otp-verified {
+  margin: 0;
+  color: #0f6b3c;
+  font-weight: 600;
 }
 
 .application-field .form-control,
@@ -1137,6 +1165,11 @@ html[lang="ar"] .process-list span {
   .application-phone,
   .application-review dl div {
     grid-template-columns: 1fr;
+  }
+
+  .application-otp-verify .form-control {
+    max-width: none;
+    flex: 1 1 8rem;
   }
 
   .application-actions {

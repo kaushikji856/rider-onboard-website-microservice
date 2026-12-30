@@ -18,7 +18,9 @@ import com.riderrecruitment.infrastructure.persistence.repository.ApplicationRep
 import com.riderrecruitment.infrastructure.persistence.repository.ApplicationStatusHistoryRepository;
 import com.riderrecruitment.infrastructure.persistence.repository.DocumentRepository;
 import com.riderrecruitment.infrastructure.persistence.repository.NotificationOutboxRepository;
+import com.riderrecruitment.infrastructure.sms.MockSmsSender;
 import com.riderrecruitment.support.TestDocuments;
+import com.riderrecruitment.support.TestMobileOtp;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -87,6 +89,9 @@ class AdminNotificationApiTest extends AbstractPostgresIntegrationTest {
 
     @Autowired
     private MockEmailSender mockEmailSender;
+
+    @Autowired
+    private MockSmsSender mockSmsSender;
 
     @BeforeEach
     void setUp() {
@@ -274,6 +279,13 @@ class AdminNotificationApiTest extends AbstractPostgresIntegrationTest {
         request.param("vehicleType", "scooter");
         request.param("drivingLicenceAvailability", "yes");
         request.param("consent", "true");
+        request.param("mobileVerificationToken", TestMobileOtp.verifiedToken(
+                mockMvc,
+                objectMapper,
+                mockSmsSender,
+                "+971",
+                "501234567"
+        ));
         if (language != null) {
             request.param("preferredLanguage", language);
         }

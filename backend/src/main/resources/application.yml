@@ -83,3 +83,14 @@ app:
     poll-interval-ms: 5000
     max-attempts: 5
     batch-size: 20
+  sms:
+    enabled: ${SMS_ENABLED:true}
+    transport: ${SMS_TRANSPORT:log}
+    local-directory: ${SMS_LOCAL_DIRECTORY:./var/sms-outbox}
+    otp-ttl: 5m
+    verification-ttl: 30m
+    resend-cooldown: 60s
+    max-sends-per-hour: 5
+    max-verify-attempts: 5
+    dev-bypass-enabled: ${OTP_DEV_BYPASS_ENABLED:false}
+    dev-bypass-code: ${OTP_DEV_BYPASS_CODE:000000}

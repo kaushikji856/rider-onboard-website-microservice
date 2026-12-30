@@ -10,7 +10,6 @@ import java.util.regex.Pattern;
 public final class ApplicationRules {
 
     private static final Pattern EMAIL_PATTERN = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
-    private static final Pattern MOBILE_PATTERN = Pattern.compile("^[0-9]{6,14}$");
     private static final Pattern YEARS_PATTERN = Pattern.compile("^\\d+(\\.\\d+)?$");
 
     private ApplicationRules() {
@@ -60,11 +59,11 @@ public final class ApplicationRules {
             errors.put("countryCode", "Select a supported country code.");
         }
 
-        String normalisedMobile = mobileNumber == null ? "" : mobileNumber.replaceAll("\\s+", "");
+        String normalisedMobile = MobileNumberRules.normalise(mobileNumber);
         if (normalisedMobile.isBlank()) {
             errors.put("mobileNumber", "Enter your mobile number.");
-        } else if (!MOBILE_PATTERN.matcher(normalisedMobile).matches()) {
-            errors.put("mobileNumber", "Enter a mobile number with 6 to 14 digits.");
+        } else if (!MobileNumberRules.isValid(countryCode == null ? "" : countryCode.trim(), normalisedMobile)) {
+            errors.put("mobileNumber", MobileNumberRules.invalidMessage(countryCode == null ? "" : countryCode.trim()));
         }
 
         if (isBlank(email)) {
@@ -152,7 +151,7 @@ public final class ApplicationRules {
     }
 
     public static String combinedMobileNumber(String countryCode, String mobileNumber) {
-        return countryCode.trim() + mobileNumber.replaceAll("\\s+", "");
+        return countryCode.trim() + MobileNumberRules.normalise(mobileNumber);
     }
 
     private static boolean isBlank(String value) {

@@ -30,20 +30,44 @@ export const serviceCategories = [
     titleKey: 'services.delivery.title',
     textKey: 'services.delivery.text',
     itemsKey: 'services.delivery.items',
+    items: [
+      { slug: 'fleet-management' },
+      { slug: 'driver-supply', applyPath: '/apply' },
+      { slug: 'last-mile' },
+      { slug: 'b2b-supply' },
+    ],
   },
   {
     slug: 'environmental',
     titleKey: 'services.environmental.title',
     textKey: 'services.environmental.text',
     itemsKey: 'services.environmental.items',
+    items: [
+      { slug: 'waste-permits' },
+      { slug: 'environmental-approvals' },
+      { slug: 'waste-management' },
+      { slug: 'compliance-assistance' },
+    ],
   },
   {
     slug: 'pro',
     titleKey: 'services.pro.title',
     textKey: 'services.pro.text',
     itemsKey: 'services.pro.items',
+    items: [
+      { slug: 'visa-services' },
+      { slug: 'qid-services' },
+      { slug: 'cr-renewal' },
+      { slug: 'labour-approvals' },
+      { slug: 'trade-licence' },
+      { slug: 'documentation' },
+    ],
   },
 ] as const
+
+export function serviceActionPath(categorySlug: string, itemSlug: string, applyPath?: string) {
+  return applyPath ?? `/services/${categorySlug}/enquire/${itemSlug}`
+}
 
 export const careerLinks = [
   { to: '/careers/vacancies', titleKey: 'careers.vacancies.title', textKey: 'careers.vacancies.summary' },

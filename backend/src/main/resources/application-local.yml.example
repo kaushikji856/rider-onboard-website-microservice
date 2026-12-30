@@ -12,3 +12,5 @@ app:
       - http://localhost:5173
   storage:
     local-directory: ./var/documents
+  sms:
+    dev-bypass-enabled: true

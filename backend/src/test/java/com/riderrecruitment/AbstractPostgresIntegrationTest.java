@@ -33,5 +33,9 @@ public abstract class AbstractPostgresIntegrationTest {
         registry.add("app.mail.from", () -> "noreply@riderrecruitment.test");
         registry.add("app.mail.from-name", () -> "Rider Recruitment");
         registry.add("app.notifications.scheduler-enabled", () -> "false");
+        registry.add("app.sms.enabled", () -> "true");
+        registry.add("app.sms.transport", () -> "mock");
+        registry.add("app.sms.resend-cooldown", () -> "0s");
+        registry.add("app.sms.max-sends-per-hour", () -> "1000");
     }
 }

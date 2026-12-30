@@ -8,6 +8,8 @@ import { StepDocuments } from './components/StepDocuments.tsx'
 import { StepPersonal } from './components/StepPersonal.tsx'
 import { StepProfessional } from './components/StepProfessional.tsx'
 import { SuccessConfirmation } from './components/SuccessConfirmation.tsx'
+import { sendMobileOtp, verifyMobileOtp } from './mobileOtpApi.ts'
+import { isValidMobileNumber, normaliseMobileNumber } from './mobileRules.ts'
 import { readSubmissionFailure, submitApplication } from './submitApplication.ts'
 import {
   APPLICATION_STEPS,
@@ -19,8 +21,8 @@ import {
 } from './types.ts'
 import { validateApplication, validateStep } from './validation.ts'
 
-const STEP_FIELDS: Record<ApplicationStepId, ApplicationField[]> = {
-  personal: ['fullLegalName', 'dateOfBirth', 'nationality', 'countryCode', 'mobileNumber', 'email'],
+const STEP_FIELDS: Record<ApplicationStepId, Array<ApplicationField | 'mobileOtp'>> = {
+  personal: ['fullLegalName', 'dateOfBirth', 'nationality', 'countryCode', 'mobileNumber', 'mobileOtp', 'email'],
   address: ['country', 'city', 'residentialAddress'],
   professional: [
     'previousDeliveryExperience',
@@ -41,28 +43,47 @@ export function ApplicationForm() {
   const [submitting, setSubmitting] = useState(false)
   const [submissionMessage, setSubmissionMessage] = useState('')
   const [applicationReference, setApplicationReference] = useState('')
+  const [otp, setOtp] = useState('')
+  const [otpSent, setOtpSent] = useState(false)
+  const [otpBusy, setOtpBusy] = useState(false)
+  const [mobileVerified, setMobileVerified] = useState(false)
+  const [verificationToken, setVerificationToken] = useState('')
   const headingRef = useRef<HTMLHeadingElement>(null)
   const submittingRef = useRef(false)
 
   const currentStep = APPLICATION_STEPS[stepIndex]?.id ?? 'personal'
   const completed = applicationReference.length > 0
   const visibleErrors = translateErrors(t, errors)
+  const preferredLanguage = i18n.language === 'ar' ? 'ar' : 'en'
 
   useEffect(() => {
     headingRef.current?.focus()
   }, [stepIndex, completed])
+
+  function resetMobileVerification() {
+    setOtp('')
+    setOtpSent(false)
+    setMobileVerified(false)
+    setVerificationToken('')
+  }
 
   function updateField<K extends keyof ApplicationFormData>(
     field: K,
     value: ApplicationFormData[K],
   ) {
     setData((current) => ({ ...current, [field]: value }))
+    if (field === 'countryCode' || field === 'mobileNumber') {
+      resetMobileVerification()
+    }
     setErrors((current) => {
-      if (!current[field]) {
+      if (!current[field] && current.mobileOtp === undefined) {
         return current
       }
       const next = { ...current }
       delete next[field]
+      if (field === 'countryCode' || field === 'mobileNumber') {
+        delete next.mobileOtp
+      }
       return next
     })
     setSubmissionMessage('')
@@ -77,6 +98,70 @@ export function ApplicationForm() {
     setStepIndex((current) => Math.max(0, current - 1))
   }
 
+  async function handleSendOtp() {
+    const mobileErrors = validateStep('personal', data)
+    if (mobileErrors.mobileNumber || mobileErrors.countryCode || !isValidMobileNumber(data.countryCode, data.mobileNumber)) {
+      setErrors((current) => ({
+        ...current,
+        mobileNumber: mobileErrors.mobileNumber ?? 'validation.mobileRequired',
+      }))
+      setSubmissionMessage('')
+      return
+    }
+
+    setOtpBusy(true)
+    setSubmissionMessage('')
+    try {
+      await sendMobileOtp(data.countryCode, normaliseMobileNumber(data.mobileNumber), preferredLanguage)
+      setOtp('')
+      setOtpSent(true)
+      setMobileVerified(false)
+      setVerificationToken('')
+      setErrors((current) => {
+        const next = { ...current }
+        delete next.mobileNumber
+        delete next.mobileOtp
+        return next
+      })
+    } catch (error) {
+      const failure = readSubmissionFailure(error)
+      setErrors((current) => ({ ...current, ...failure.errors }))
+      setSubmissionMessage(failure.message)
+    } finally {
+      setOtpBusy(false)
+    }
+  }
+
+  async function handleVerifyOtp() {
+    if (!/^\d{6}$/.test(otp)) {
+      setErrors((current) => ({ ...current, mobileOtp: 'validation.mobileOtpInvalid' }))
+      return
+    }
+
+    setOtpBusy(true)
+    setSubmissionMessage('')
+    try {
+      const verified = await verifyMobileOtp(
+        data.countryCode,
+        normaliseMobileNumber(data.mobileNumber),
+        otp,
+      )
+      setMobileVerified(true)
+      setVerificationToken(verified.verificationToken)
+      setErrors((current) => {
+        const next = { ...current }
+        delete next.mobileOtp
+        return next
+      })
+    } catch (error) {
+      const failure = readSubmissionFailure(error)
+      setErrors((current) => ({ ...current, ...failure.errors, mobileOtp: failure.errors.mobileOtp ?? 'validation.mobileOtpIncorrect' }))
+      setSubmissionMessage(failure.message)
+    } finally {
+      setOtpBusy(false)
+    }
+  }
+
   async function goForward() {
     if (submittingRef.current) {
       return
@@ -85,9 +170,43 @@ export function ApplicationForm() {
     const stepErrors =
       currentStep === 'review' ? validateApplication(data) : validateStep(currentStep, data)
 
+    let tokenForSubmit = verificationToken
+    if (currentStep === 'personal' || currentStep === 'review') {
+      if (!mobileVerified || !tokenForSubmit) {
+        if (
+          currentStep === 'personal'
+          && !stepErrors.mobileNumber
+          && !stepErrors.countryCode
+          && /^\d{6}$/.test(otp)
+        ) {
+          setOtpBusy(true)
+          try {
+            const verified = await verifyMobileOtp(
+              data.countryCode,
+              normaliseMobileNumber(data.mobileNumber),
+              otp,
+            )
+            tokenForSubmit = verified.verificationToken
+            setMobileVerified(true)
+            setVerificationToken(tokenForSubmit)
+          } catch (error) {
+            const failure = readSubmissionFailure(error)
+            stepErrors.mobileOtp = failure.errors.mobileOtp ?? 'validation.mobileOtpIncorrect'
+            setSubmissionMessage(failure.message)
+          } finally {
+            setOtpBusy(false)
+          }
+        } else {
+          stepErrors.mobileOtp = 'validation.mobileOtpRequired'
+        }
+      }
+    }
+
     if (Object.keys(stepErrors).length > 0) {
       setErrors(stepErrors)
-      setSubmissionMessage('')
+      if (!stepErrors.mobileOtp) {
+        setSubmissionMessage('')
+      }
       focusStepWithErrors(stepErrors)
       return
     }
@@ -104,7 +223,7 @@ export function ApplicationForm() {
     setErrors({})
     setSubmissionMessage('')
     try {
-      const submitted = await submitApplication(data, i18n.language === 'ar' ? 'ar' : 'en')
+      const submitted = await submitApplication(data, preferredLanguage, tokenForSubmit)
       if (!submitted.applicationReference) {
         setSubmissionMessage('submission.unconfirmed')
         return
@@ -114,6 +233,9 @@ export function ApplicationForm() {
       const failure = readSubmissionFailure(error)
       setErrors(failure.errors)
       setSubmissionMessage(failure.message)
+      if (failure.errors.mobileOtp) {
+        resetMobileVerification()
+      }
       focusStepWithErrors(failure.errors)
     } finally {
       submittingRef.current = false
@@ -122,7 +244,7 @@ export function ApplicationForm() {
   }
 
   function focusStepWithErrors(nextErrors: ApplicationErrors) {
-    const fields = Object.keys(nextErrors) as ApplicationField[]
+    const fields = Object.keys(nextErrors) as Array<ApplicationField | 'mobileOtp'>
     if (fields.length === 0) {
       return
     }
@@ -154,8 +276,31 @@ export function ApplicationForm() {
       </h2>
       <p className="application-hint">{t('apply.requiredHint')}</p>
 
+      {Object.keys(errors).length > 0 ? (
+        <p className="application-error" role="alert">
+          {errors.mobileOtp && (currentStep === 'personal' || currentStep === 'review')
+            ? visibleErrors.mobileOtp
+            : t('apply.checkFields')}
+        </p>
+      ) : null}
+
       {currentStep === 'personal' ? (
-        <StepPersonal data={data} errors={visibleErrors} onChange={updateField} />
+        <StepPersonal
+          data={data}
+          errors={visibleErrors}
+          otp={otp}
+          otpSent={otpSent}
+          mobileVerified={mobileVerified}
+          otpBusy={otpBusy}
+          onChange={updateField}
+          onOtpChange={setOtp}
+          onSendOtp={() => {
+            void handleSendOtp()
+          }}
+          onVerifyOtp={() => {
+            void handleVerifyOtp()
+          }}
+        />
       ) : null}
       {currentStep === 'address' ? (
         <StepAddress data={data} errors={visibleErrors} onChange={updateField} />
@@ -173,11 +318,6 @@ export function ApplicationForm() {
           {translateMessage(t, submissionMessage)}
         </p>
       ) : null}
-      {Object.keys(errors).length > 0 ? (
-        <p className="application-error" role="alert">
-          {t('apply.checkFields')}
-        </p>
-      ) : null}
 
       <div className="application-actions">
         {stepIndex > 0 ? (
@@ -185,7 +325,7 @@ export function ApplicationForm() {
             {t('apply.back')}
           </button>
         ) : null}
-        <button className="btn btn-apply" type="submit" disabled={submitting}>
+        <button className="btn btn-apply" type="submit" disabled={submitting || otpBusy}>
           {submitting
             ? t('apply.submitting')
             : currentStep === 'review'

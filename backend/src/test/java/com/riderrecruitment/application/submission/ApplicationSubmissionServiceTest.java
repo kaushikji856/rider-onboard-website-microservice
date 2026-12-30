@@ -3,6 +3,7 @@ package com.riderrecruitment.application.submission;
 import com.riderrecruitment.application.document.DocumentContentValidator;
 import com.riderrecruitment.application.document.ValidatedDocument;
 import com.riderrecruitment.application.exception.DuplicateApplicationReferenceException;
+import com.riderrecruitment.application.otp.MobileOtpService;
 import com.riderrecruitment.application.reference.ApplicationReferenceGenerator;
 import com.riderrecruitment.application.storage.DocumentStorage;
 import com.riderrecruitment.application.storage.StoredDocument;
@@ -42,6 +43,8 @@ class ApplicationSubmissionServiceTest {
     private DocumentContentValidator documentContentValidator;
     @Mock
     private DocumentStorage documentStorage;
+    @Mock
+    private MobileOtpService mobileOtpService;
 
     private ApplicationSubmissionService submissionService;
 
@@ -54,6 +57,7 @@ class ApplicationSubmissionServiceTest {
                 documentContentValidator,
                 documentStorage,
                 new DocumentProperties(),
+                mobileOtpService,
                 Clock.fixed(Instant.parse("2026-12-24T10:15:30Z"), ZoneOffset.UTC)
         );
     }
@@ -119,7 +123,8 @@ class ApplicationSubmissionServiceTest {
                 null,
                 null,
                 null,
-                "en"
+                "en",
+                "verified-token"
         );
     }
 }
