@@ -69,7 +69,7 @@ export function SiteHeader() {
                 </div>
               </div>
             ) : (
-              <NavLink key={item.to} to={item.to} onClick={closeMenu}>
+              <NavLink key={item.to} to={item.to} end={item.to === '/'} onClick={closeMenu}>
                 {t(item.labelKey)}
               </NavLink>
             ),

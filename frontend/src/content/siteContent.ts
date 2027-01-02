@@ -1,4 +1,5 @@
 export const navItems = [
+  { to: '/', labelKey: 'nav.home' },
   { to: '/about', labelKey: 'nav.about' },
   {
     to: '/services',

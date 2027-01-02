@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { SiteAssistant } from '../assistant/SiteAssistant.tsx'
 import { SiteFooter } from './SiteFooter.tsx'
 import { SiteHeader } from './SiteHeader.tsx'
 
@@ -18,6 +19,7 @@ export function SiteLayout({ children }: SiteLayoutProps) {
       <SiteHeader />
       <main id="main-content">{children}</main>
       <SiteFooter />
+      <SiteAssistant />
     </div>
   )
 }
